@@ -20,6 +20,7 @@ var constants_exports = {};
 __export(constants_exports, {
   ALARMNAMES: () => ALARMNAMES,
   ALARMTIME: () => ALARMTIME,
+  DATEFORMAT: () => DATEFORMAT,
   EVALUATESTATEINTERVAL: () => EVALUATESTATEINTERVAL,
   STATE: () => STATE,
   UPDATECOUNTDOWNSINTERVAL: () => UPDATECOUNTDOWNSINTERVAL,
@@ -76,10 +77,12 @@ const ALARMNAMES = [
   "vacation",
   "holiday"
 ];
+const DATEFORMAT = "DD.MM.YYYY hh:mm:ss";
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   ALARMNAMES,
   ALARMTIME,
+  DATEFORMAT,
   EVALUATESTATEINTERVAL,
   STATE,
   UPDATECOUNTDOWNSINTERVAL,
