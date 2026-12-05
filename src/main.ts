@@ -30,6 +30,22 @@ class Alarmclock extends utils.Adapter {
     private alarmStates: string[] = ["06:00", "06:00", "06:00", "06:00", "06:00", "08:00", "08:30", "10:30", "09:30"];
     /** Time of alert start */
     private alarmStartTime: number | null = null;
+    /** Aktueller Status des Weckers */
+    private runtime_state: string = STATE.ERROR;
+    /** Zeitpunkt des nächsten Alarms */
+    private runtime_nextAlarm: Date | undefined = undefined;
+    /** Zeitpunkt des nächsten Voralarms */
+    private runtime_nextPreAlarm: Date | undefined = undefined;
+    /** Zeitpunkt des Ende der Schlummerfunktion */
+    private runtime_snoozeUntil: Date | undefined = undefined;
+    /** Aktivierungsstatus des Weckers */
+    private config_enabled: boolean = false;
+    /** Den Nächsten Alarm ignorieren */
+    private config_skipNext: boolean = false;
+    /** Die Voralarmzeit in Minuten */
+    private config_preAlarmMinutes: number = 25;
+    /** Die Schlummerzeit in Minuten */
+    private config_snoozeMinutes: number = 9;
 
     /**
      * Der Klassen Konstruktor.
@@ -69,6 +85,12 @@ class Alarmclock extends utils.Adapter {
         this.subscribeStates("schedule.sunday");
         this.subscribeStates("schedule.vacation");
         this.subscribeStates("schedule.holiday");
+
+        this.config_enabled = (await this.getStateAsync("config.enabled"))?.val === true || false;
+        this.config_preAlarmMinutes = Number((await this.getStateAsync("config.preAlarmMinutes"))?.val || 25);
+        this.config_skipNext = (await this.getStateAsync("config.skipNext"))?.val === true || false;
+        this.config_snoozeMinutes = Number((await this.getStateAsync("config.snoozeMinutes"))?.val || 10);
+        this.runtime_state = (await this.getStateAsync("runtime.state"))?.val?.toString() || STATE.DISABLED;
 
         // Wecker-Vorlagen
         for (let i = 1; i <= 5; i++) {
@@ -177,14 +199,15 @@ class Alarmclock extends utils.Adapter {
         const now = new Date();
 
         // Berechnen der Laufzeit bis zum Alarm
-        const nextAlarm = await this.getStateAsync("runtime.nextAlarm");
-        if (nextAlarm && nextAlarm?.val != null && nextAlarm?.val !== "") {
-            let rest = new Date(nextAlarm.val.toString()).getTime() - now.getTime();
+        if (this.runtime_nextAlarm) {
+            let rest = this.runtime_nextAlarm.getTime() - now.getTime();
             if (rest < 0) {
                 rest = 0;
             }
 
-            this.log.debug(`Next alarm: ${nextAlarm.val}, rest: ${Math.floor(rest / 60000)} min`);
+            this.log.debug(
+                `Next alarm: ${this.runtime_nextAlarm.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
+            );
             await this.setState("runtime.countdownAlarm", Math.floor(rest / 60000), true);
             this.sendToMqtt("runtime.countdownAlarm", Math.floor(rest / 60000));
             await this.setState("runtime.countdownAlarmText", this.formatMinutes2TimeString(rest / 60000), true);
@@ -192,14 +215,15 @@ class Alarmclock extends utils.Adapter {
         }
 
         // Berechnen der Laufzeit bis zum Voralarm
-        const nextPreAlarm = await this.getStateAsync("runtime.nextPreAlarm");
-        if (nextPreAlarm && nextPreAlarm?.val != null && nextPreAlarm?.val !== "") {
-            let rest = new Date(nextPreAlarm.val.toString()).getTime() - now.getTime();
+        if (this.runtime_nextPreAlarm) {
+            let rest = this.runtime_nextPreAlarm.getTime() - now.getTime();
             if (rest < 0) {
                 rest = 0;
             }
 
-            this.log.debug(`Next pre-alarm: ${nextPreAlarm.val}, rest: ${Math.floor(rest / 60000)} min`);
+            this.log.debug(
+                `Next pre-alarm: ${this.runtime_nextPreAlarm.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
+            );
             await this.setState("runtime.countdownPreAlarm", Math.floor(rest / 60000), true);
             this.sendToMqtt("runtime.countdownPreAlarm", Math.floor(rest / 60000));
             await this.setState("runtime.countdownPreAlarmText", this.formatMinutes2TimeString(rest / 60000), true);
@@ -207,14 +231,15 @@ class Alarmclock extends utils.Adapter {
         }
 
         // Berechnen der Laufzeit bis Ende der Schlummerfunktion
-        const snoozeUntil = await this.getStateAsync("runtime.snoozeUntil");
-        if (snoozeUntil && snoozeUntil?.val != null && snoozeUntil?.val !== "") {
-            let rest = new Date(snoozeUntil.val.toString()).getTime() - now.getTime();
+        if (this.runtime_snoozeUntil) {
+            let rest = this.runtime_snoozeUntil.getTime() - now.getTime();
             if (rest < 0) {
                 rest = 0;
             }
 
-            this.log.debug(`Snooze until: ${snoozeUntil.val}, rest: ${Math.floor(rest / 60000)} min`);
+            this.log.debug(
+                `Snooze until: ${this.runtime_snoozeUntil.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
+            );
             await this.setState("runtime.countdownSnooze", Math.floor(rest / 60000), true);
             this.sendToMqtt("runtime.countdownSnooze", Math.floor(rest / 60000));
             await this.setState("runtime.countdownSnoozeText", this.formatMinutes2TimeString(rest / 60000), true);
@@ -263,8 +288,7 @@ class Alarmclock extends utils.Adapter {
     private async checkNewAlarmTime(name: string = ""): Promise<void> {
         this.log.debug(`checkNewAlarmTime(${name})`);
 
-        const enabledState = await this.getStateAsync("config.enabled");
-        if (enabledState && enabledState.val === true) {
+        if (this.config_enabled) {
             const now = new Date();
             const alarm = new Date();
             alarm.setHours(0, 0, 0, 0);
@@ -292,21 +316,25 @@ class Alarmclock extends utils.Adapter {
 
             // Berechnung des Voralarms
             const pre = new Date(alarm);
-            const preAlarmMinutes = Number((await this.getStateAsync("config.preAlarmMinutes"))?.val || 0);
-            pre.setMinutes(pre.getMinutes() - preAlarmMinutes);
+            pre.setMinutes(pre.getMinutes() - this.config_preAlarmMinutes);
 
             await this.setState("runtime.nextPreAlarm", pre.toISOString(), true);
             this.sendToMqtt("runtime.nextPreAlarm", this.formatDate(pre, DATEFORMAT));
+            this.runtime_nextPreAlarm = pre;
             await this.setState("runtime.nextAlarm", alarm.toISOString(), true);
             this.sendToMqtt("runtime.nextAlarm", this.formatDate(alarm, DATEFORMAT));
+            this.runtime_nextAlarm = alarm;
         } else {
             this.log.debug("Alarm is disabled, skipping new alarm time check.");
             await this.setState("runtime.nextPreAlarm", "", true);
             this.sendToMqtt("runtime.nextPreAlarm", "");
+            this.runtime_nextPreAlarm = undefined;
             await this.setState("runtime.nextAlarm", "", true);
             this.sendToMqtt("runtime.nextAlarm", "");
+            this.runtime_nextAlarm = undefined;
             await this.setState("runtime.snoozeUntil", "", true);
             this.sendToMqtt("runtime.snoozeUntil", "");
+            this.runtime_snoozeUntil = undefined;
         }
     }
 
@@ -356,15 +384,7 @@ class Alarmclock extends utils.Adapter {
 
                 if (vacationState?.val === true) {
                     this.log.debug(`Vacation event '${event.name}' active`);
-                    const alarmState = await this.getStateAsync("schedule.vacation");
-
-                    if (alarmState?.val) {
-                        this.calcDateWithTime(alert, alarmState.val.toString());
-                    } else {
-                        this.log.warn("No alarm time found for vacation, using default time.");
-                        this.calcDateWithTime(alert, "06:00");
-                    }
-
+                    this.calcDateWithTime(alert, this.alarmStates[ALARMTIME.VACATION]);
                     break;
                 }
             }
@@ -393,14 +413,7 @@ class Alarmclock extends utils.Adapter {
 
             if (holidayState?.val === true) {
                 this.log.debug(`Holiday is active`);
-                const alarmState = await this.getStateAsync("schedule.holiday");
-
-                if (alarmState && alarmState.val != null && alarmState.val !== "") {
-                    this.calcDateWithTime(alert, alarmState.val.toString());
-                } else {
-                    this.log.warn(`No alarm time found for holiday, using default time.`);
-                    this.calcDateWithTime(alert, "06:00");
-                }
+                this.calcDateWithTime(alert, this.alarmStates[ALARMTIME.HOLIDAY]);
             }
         } else {
             this.log.debug("holiday check disabled");
@@ -429,14 +442,7 @@ class Alarmclock extends utils.Adapter {
 
             if (holidayState?.val === true) {
                 this.log.debug(`Holiday is active`);
-                const alarmState = await this.getStateAsync("schedule.holiday");
-
-                if (alarmState && alarmState.val != null && alarmState.val !== "") {
-                    this.calcDateWithTime(alert, alarmState.val.toString());
-                } else {
-                    this.log.warn(`No alarm time found for holiday, using default time.`);
-                    this.calcDateWithTime(alert, "06:00");
-                }
+                this.calcDateWithTime(alert, this.alarmStates[ALARMTIME.HOLIDAY]);
             }
         } else {
             this.log.debug("public-holidays check disabled");
@@ -501,23 +507,13 @@ class Alarmclock extends utils.Adapter {
     private async updateSunrise(force = false): Promise<void> {
         this.log.debug(`updateSunrise(${force})`);
 
-        const state = await this.getStateAsync("runtime.state");
-        if (state?.val !== STATE.PREALARM && !force) {
+        if (this.runtime_state !== STATE.PREALARM && !force) {
             return;
         }
 
-        const preAlarm = await this.getStateAsync("runtime.nextPreAlarm");
-        const alarm = await this.getStateAsync("runtime.nextAlarm");
-
-        if (!preAlarm || !alarm) {
-            return;
-        }
-        if (preAlarm.val && alarm.val) {
-            const preAlarmDate = new Date(preAlarm.val.toString());
-            const alarmDate = new Date(alarm.val.toString());
-
-            const total = alarmDate.getTime() - preAlarmDate.getTime();
-            const elapsed = Date.now() - preAlarmDate.getTime();
+        if (this.runtime_nextPreAlarm && this.runtime_nextAlarm) {
+            const total = this.runtime_nextAlarm.getTime() - this.runtime_nextPreAlarm.getTime();
+            const elapsed = Date.now() - this.runtime_nextPreAlarm.getTime();
             let progress = 100;
             if (total > 0) {
                 progress = (elapsed / total) * 100;
@@ -619,6 +615,9 @@ class Alarmclock extends utils.Adapter {
         await this.incrementStat("alarmCount");
         await this.setState("runtime.active", true, true);
         this.sendToMqtt("runtime.active", true);
+        await this.setState("runtime.snoozeUntil", "", true);
+        this.sendToMqtt("runtime.snoozeUntil", "");
+        this.runtime_snoozeUntil = undefined;
 
         this.log.info("ALARM");
     }
@@ -677,6 +676,9 @@ class Alarmclock extends utils.Adapter {
         this.alarmStartTime = null;
         await this.setState(`runtime.active`, false, true);
         this.sendToMqtt(`runtime.active`, false);
+        await this.setState("runtime.snoozeUntil", "", true);
+        this.sendToMqtt("runtime.snoozeUntil", "");
+        this.runtime_snoozeUntil = undefined;
     }
 
     /**
@@ -687,15 +689,15 @@ class Alarmclock extends utils.Adapter {
     private async setAlarmState(newState: string): Promise<void> {
         this.log.debug(`setAlarmState(${newState})`);
 
-        const oldState = await this.getStateAsync("runtime.state");
-        if (oldState?.val === newState) {
+        if (this.runtime_state === newState) {
             return;
         }
 
         await this.setState("runtime.state", newState, true);
         this.sendToMqtt("runtime.state", newState);
 
-        this.log.debug(`${oldState?.val} -> ${newState}`);
+        this.log.debug(`${this.runtime_state} -> ${newState}`);
+        this.runtime_state = newState;
         await this.handleState(newState);
     }
 
@@ -705,18 +707,13 @@ class Alarmclock extends utils.Adapter {
     private async evaluateState(): Promise<void> {
         try {
             const now = Date.now();
-            const state = await this.getStateAsync("runtime.state");
-            const nextAlarm = await this.getStateAsync("runtime.nextAlarm");
-            const nextPreAlarm = await this.getStateAsync("runtime.nextPreAlarm");
-            const snoozeUntil = await this.getStateAsync("runtime.snoozeUntil");
-            const skip = (await this.getStateAsync("config.skipNext"))?.val === true;
 
             // Die Schlummerzeit abgelaufen
             if (
-                state?.val === STATE.SNOOZE &&
-                snoozeUntil?.val &&
-                now >= new Date(String(snoozeUntil.val)).getTime() &&
-                !skip
+                this.runtime_state === STATE.SNOOZE &&
+                this.runtime_snoozeUntil &&
+                now >= this.runtime_snoozeUntil.getTime() &&
+                !this.config_skipNext
             ) {
                 await this.setAlarmState(STATE.TRIGGERED);
                 return;
@@ -724,10 +721,10 @@ class Alarmclock extends utils.Adapter {
 
             // Die Voralarmzeit ist erreicht
             if (
-                state?.val === STATE.ARMED &&
-                nextPreAlarm?.val &&
-                now >= new Date(String(nextPreAlarm.val)).getTime() &&
-                !skip
+                this.runtime_state === STATE.ARMED &&
+                this.runtime_nextPreAlarm &&
+                now >= this.runtime_nextPreAlarm.getTime() &&
+                !this.config_skipNext
             ) {
                 await this.setAlarmState(STATE.PREALARM);
                 return;
@@ -735,10 +732,10 @@ class Alarmclock extends utils.Adapter {
 
             // Die Alarmzeit ist erreicht
             if (
-                (state?.val === STATE.ARMED || state?.val === STATE.PREALARM) &&
-                nextAlarm?.val &&
-                now >= new Date(String(nextAlarm.val)).getTime() &&
-                !skip
+                (this.runtime_state === STATE.ARMED || this.runtime_state === STATE.PREALARM) &&
+                this.runtime_nextAlarm &&
+                now >= this.runtime_nextAlarm.getTime() &&
+                !this.config_skipNext
             ) {
                 await this.setAlarmState(STATE.TRIGGERED);
             }
@@ -754,14 +751,11 @@ class Alarmclock extends utils.Adapter {
     private async activateSnooze(): Promise<void> {
         this.log.debug("activateSnooze()");
 
-        const state = await this.getStateAsync("runtime.state");
-        if (state?.val === STATE.TRIGGERED || state?.val === STATE.PREALARM) {
-            const mins = await this.getStateAsync("config.snoozeMinutes");
-            const minutes = Math.max(1, Number(mins?.val) || 9);
-            const until = new Date(Date.now() + minutes * 60000);
+        if (this.runtime_state === STATE.TRIGGERED || this.runtime_state === STATE.PREALARM) {
+            this.runtime_snoozeUntil = new Date(Date.now() + this.config_snoozeMinutes * 60000);
 
-            await this.setState("runtime.snoozeUntil", until.toISOString(), true);
-            this.sendToMqtt("runtime.snoozeUntil", this.formatDate(until, DATEFORMAT));
+            await this.setState("runtime.snoozeUntil", this.runtime_snoozeUntil.toISOString(), true);
+            this.sendToMqtt("runtime.snoozeUntil", this.formatDate(this.runtime_snoozeUntil, DATEFORMAT));
 
             await this.incrementStat("snoozeCount");
             await this.setAlarmState(STATE.SNOOZE);
@@ -909,6 +903,7 @@ class Alarmclock extends utils.Adapter {
                 break;
 
             case `${this.namespace}.config.enabled`:
+                this.config_enabled = state.val === true;
                 if (state.val) {
                     await this.setAlarmState(STATE.ARMED);
                 } else {
@@ -918,14 +913,17 @@ class Alarmclock extends utils.Adapter {
                 this.sendToMqtt("config.enabled", state.val);
                 break;
             case `${this.namespace}.config.preAlarmMinutes`:
+                this.config_preAlarmMinutes = Number(state.val || 25);
                 await this.checkNewAlarmTime("config.preAlarmMinutes");
                 this.sendToMqtt("config.preAlarmMinutes", state.val);
                 break;
             case `${this.namespace}.config.skipNext`:
+                this.config_skipNext = state.val === true;
                 await this.checkNewAlarmTime("config.skipNext");
                 this.sendToMqtt("config.skipNext", state.val);
                 break;
             case `${this.namespace}.config.snoozeMinutes`:
+                this.config_snoozeMinutes = Number(state.val || 10);
                 await this.checkNewAlarmTime("config.snoozeMinutes");
                 this.sendToMqtt("config.snoozeMinutes", state.val);
                 break;

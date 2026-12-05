@@ -259,6 +259,12 @@ Controlling the alarm clock via the MQTT-Broker.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (Volker Ganswind) Optimization of database accesses
+- (Volker Ganswind) Change to the formatting of date values ​​in MQTT.
+
 ### 0.0.6 (2026-11-26)
 
 - (Volker Ganswind) Added support for Actions for Alarmclock-States
