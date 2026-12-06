@@ -208,10 +208,7 @@ class Alarmclock extends utils.Adapter {
             this.log.debug(
                 `Next alarm: ${this.runtime_nextAlarm.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
             );
-            await this.setState("runtime.countdownAlarm", Math.floor(rest / 60000), true);
-            this.sendToMqtt("runtime.countdownAlarm", Math.floor(rest / 60000));
-            await this.setState("runtime.countdownAlarmText", this.formatMinutes2TimeString(rest / 60000), true);
-            this.sendToMqtt("runtime.countdownAlarmText", this.formatMinutes2TimeString(rest / 60000));
+            await this.setCountdownTime("countdownAlarm", rest / 60000);
         }
 
         // Berechnen der Laufzeit bis zum Voralarm
@@ -224,10 +221,7 @@ class Alarmclock extends utils.Adapter {
             this.log.debug(
                 `Next pre-alarm: ${this.runtime_nextPreAlarm.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
             );
-            await this.setState("runtime.countdownPreAlarm", Math.floor(rest / 60000), true);
-            this.sendToMqtt("runtime.countdownPreAlarm", Math.floor(rest / 60000));
-            await this.setState("runtime.countdownPreAlarmText", this.formatMinutes2TimeString(rest / 60000), true);
-            this.sendToMqtt("runtime.countdownPreAlarmText", this.formatMinutes2TimeString(rest / 60000));
+            await this.setCountdownTime("countdownPreAlarm", rest / 60000);
         }
 
         // Berechnen der Laufzeit bis Ende der Schlummerfunktion
@@ -240,11 +234,19 @@ class Alarmclock extends utils.Adapter {
             this.log.debug(
                 `Snooze until: ${this.runtime_snoozeUntil.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
             );
-            await this.setState("runtime.countdownSnooze", Math.floor(rest / 60000), true);
-            this.sendToMqtt("runtime.countdownSnooze", Math.floor(rest / 60000));
-            await this.setState("runtime.countdownSnoozeText", this.formatMinutes2TimeString(rest / 60000), true);
-            this.sendToMqtt("runtime.countdownSnoozeText", this.formatMinutes2TimeString(rest / 60000));
+            await this.setCountdownTime("countdownSnooze", rest / 60000);
         }
+    }
+
+    /**
+     * Setzt die Countdown-Zeit.
+     *
+     * @param key Der Schlüssel für die Zeit
+     * @param minutes Die Minuten
+     */
+    private async setCountdownTime(key: string, minutes: number): Promise<void> {
+        await this.setStateAndPublish(`runtime.${key}`, Math.floor(minutes));
+        await this.setStateAndPublish(`runtime.${key}Text`, this.formatMinutes2TimeString(minutes));
     }
 
     /**
@@ -318,24 +320,45 @@ class Alarmclock extends utils.Adapter {
             const pre = new Date(alarm);
             pre.setMinutes(pre.getMinutes() - this.config_preAlarmMinutes);
 
-            await this.setState("runtime.nextPreAlarm", pre.toISOString(), true);
-            this.sendToMqtt("runtime.nextPreAlarm", this.formatDate(pre, DATEFORMAT));
+            await this.setDateStateAndPublish("runtime.nextPreAlarm", pre);
             this.runtime_nextPreAlarm = pre;
-            await this.setState("runtime.nextAlarm", alarm.toISOString(), true);
-            this.sendToMqtt("runtime.nextAlarm", this.formatDate(alarm, DATEFORMAT));
+            await this.setDateStateAndPublish("runtime.nextAlarm", alarm);
             this.runtime_nextAlarm = alarm;
         } else {
             this.log.debug("Alarm is disabled, skipping new alarm time check.");
-            await this.setState("runtime.nextPreAlarm", "", true);
-            this.sendToMqtt("runtime.nextPreAlarm", "");
+            await this.setDateStateAndPublish("runtime.nextPreAlarm", undefined);
             this.runtime_nextPreAlarm = undefined;
-            await this.setState("runtime.nextAlarm", "", true);
-            this.sendToMqtt("runtime.nextAlarm", "");
+            await this.setDateStateAndPublish("runtime.nextAlarm", undefined);
             this.runtime_nextAlarm = undefined;
-            await this.setState("runtime.snoozeUntil", "", true);
-            this.sendToMqtt("runtime.snoozeUntil", "");
+            await this.setDateStateAndPublish("runtime.snoozeUntil", undefined);
             this.runtime_snoozeUntil = undefined;
         }
+    }
+
+    /**
+     * Setzten des Datums und Veröffentlichen.
+     *
+     * @param key Der Schlüssel für den Zustand
+     * @param date Das Datum
+     */
+    private async setDateStateAndPublish(key: string, date: Date | undefined): Promise<void> {
+        if (date) {
+            await this.setState(key, date.toISOString(), true);
+            this.sendToMqtt(key, this.formatDate(date, DATEFORMAT));
+        } else {
+            await this.setStateAndPublish(key, "");
+        }
+    }
+
+    /**
+     * Setzten des Zustands und Veröffentlichen.
+     *
+     * @param key Der Schlüssel für den Zustand
+     * @param value Der Wert für den Zustand
+     */
+    private async setStateAndPublish(key: string, value: any): Promise<void> {
+        await this.setState(key, value, true);
+        this.sendToMqtt(key, value);
     }
 
     /**
@@ -522,8 +545,7 @@ class Alarmclock extends utils.Adapter {
 
             this.log.debug(`sunriseProgress: ${progress} %`);
             await this.setState("runtime.sunriseProgress", progress, true);
-            await this.setState("runtime.sunriseBrightness", Math.round(progress), true);
-            this.sendToMqtt("runtime.sunriseBrightness", Math.round(progress));
+            await this.setStateAndPublish(`runtime.sunriseBrightness`, Math.round(progress));
 
             if (this.config.sunriseEvents && this.config.sunriseEvents.length > 0) {
                 this.config.sunriseEvents
@@ -549,8 +571,7 @@ class Alarmclock extends utils.Adapter {
         this.log.debug(`incrementStat(${key})`);
 
         const value = Number((await this.getStateAsync(`statistics.${key}`))?.val || 0);
-        await this.setState(`statistics.${key}`, value + 1, true);
-        this.sendToMqtt(`statistics.${key}`, value + 1);
+        await this.setStateAndPublish(`statistics.${key}`, value + 1);
     }
 
     /**
@@ -608,15 +629,12 @@ class Alarmclock extends utils.Adapter {
 
         if (!this.alarmStartTime) {
             this.alarmStartTime = Date.now();
-            await this.setState("statistics.lastAlarm", new Date().toISOString(), true);
-            this.sendToMqtt("statistics.lastAlarm", this.formatDate(new Date(), DATEFORMAT));
+            await this.setStateAndPublish("statistics.lastAlarm", new Date());
         }
 
         await this.incrementStat("alarmCount");
-        await this.setState("runtime.active", true, true);
-        this.sendToMqtt("runtime.active", true);
-        await this.setState("runtime.snoozeUntil", "", true);
-        this.sendToMqtt("runtime.snoozeUntil", "");
+        await this.setStateAndPublish("runtime.active", true);
+        await this.setDateStateAndPublish("runtime.snoozeUntil", undefined);
         this.runtime_snoozeUntil = undefined;
 
         this.log.info("ALARM");
@@ -663,21 +681,15 @@ class Alarmclock extends utils.Adapter {
             const worstWakeDelay = history.reduce((max, value) => Math.max(max, value), 0);
 
             await this.setState(`statistics.wakeDelayHistory`, JSON.stringify(history), true);
-            await this.setState(`statistics.averageWakeDelay`, averageWakeDelay, true);
-            this.sendToMqtt(`statistics.averageWakeDelay`, averageWakeDelay);
-            await this.setState(`statistics.lastWakeDelay`, wakeDelay, true);
-            this.sendToMqtt(`statistics.lastWakeDelay`, wakeDelay);
-            await this.setState(`statistics.bestWakeDelay`, bestWakeDelay, true);
-            this.sendToMqtt(`statistics.bestWakeDelay`, bestWakeDelay);
-            await this.setState(`statistics.worstWakeDelay`, worstWakeDelay, true);
-            this.sendToMqtt(`statistics.worstWakeDelay`, worstWakeDelay);
+            await this.setStateAndPublish("statistics.averageWakeDelay", averageWakeDelay);
+            await this.setStateAndPublish("statistics.lastWakeDelay", wakeDelay);
+            await this.setStateAndPublish("statistics.bestWakeDelay", bestWakeDelay);
+            await this.setStateAndPublish("statistics.worstWakeDelay", worstWakeDelay);
         }
 
         this.alarmStartTime = null;
-        await this.setState(`runtime.active`, false, true);
-        this.sendToMqtt(`runtime.active`, false);
-        await this.setState("runtime.snoozeUntil", "", true);
-        this.sendToMqtt("runtime.snoozeUntil", "");
+        await this.setStateAndPublish("runtime.active", false);
+        await this.setDateStateAndPublish("runtime.snoozeUntil", undefined);
         this.runtime_snoozeUntil = undefined;
     }
 
@@ -693,8 +705,7 @@ class Alarmclock extends utils.Adapter {
             return;
         }
 
-        await this.setState("runtime.state", newState, true);
-        this.sendToMqtt("runtime.state", newState);
+        await this.setStateAndPublish("runtime.state", newState);
 
         this.log.debug(`${this.runtime_state} -> ${newState}`);
         this.runtime_state = newState;
@@ -754,8 +765,7 @@ class Alarmclock extends utils.Adapter {
         if (this.runtime_state === STATE.TRIGGERED || this.runtime_state === STATE.PREALARM) {
             this.runtime_snoozeUntil = new Date(Date.now() + this.config_snoozeMinutes * 60000);
 
-            await this.setState("runtime.snoozeUntil", this.runtime_snoozeUntil.toISOString(), true);
-            this.sendToMqtt("runtime.snoozeUntil", this.formatDate(this.runtime_snoozeUntil, DATEFORMAT));
+            await this.setDateStateAndPublish("runtime.snoozeUntil", this.runtime_snoozeUntil);
 
             await this.incrementStat("snoozeCount");
             await this.setAlarmState(STATE.SNOOZE);
@@ -799,8 +809,7 @@ class Alarmclock extends utils.Adapter {
         if (state.ack === false) {
             this.log.debug(`New wake-up time for ${ALARMNAMES[id]}: ${state.val}`);
             this.alarmStates[id] = this.checkValidTime(state.val?.toString(), this.alarmStates[id]);
-            await this.setState(`schedule.${ALARMNAMES[id]}`, this.alarmStates[id], true);
-            this.sendToMqtt(`schedule.${ALARMNAMES[id]}`, this.alarmStates[id]);
+            await this.setStateAndPublish(`schedule.${ALARMNAMES[id]}`, this.alarmStates[id]);
         } else {
             await this.checkNewAlarmTime(`schedule.${ALARMNAMES[id]}`);
         }
@@ -1146,14 +1155,12 @@ class Alarmclock extends utils.Adapter {
                 break;
             case `${key}.action.stop`:
                 if (state.val) {
-                    await this.setState("action.stop", true);
-                    this.sendToMqtt("action.stop", false);
+                    await this.setStateAndPublish("action.stop", false);
                 }
                 break;
             case `${key}.action.snooze`:
                 if (state.val) {
-                    await this.setState("action.snooze", true);
-                    this.sendToMqtt("action.snooze", false);
+                    await this.setStateAndPublish("action.snooze", false);
                 }
                 break;
             case `${key}.action.preAlarmMinutes`:
@@ -1267,8 +1274,7 @@ class Alarmclock extends utils.Adapter {
                 for (let i = 0; i < json.length; i++) {
                     this.log.info(`item: ${i} => ${json[i]}`);
                     this.alarmStates[i] = json[i];
-                    await this.setState(`schedule.${ALARMNAMES[i]}`, this.alarmStates[i], true);
-                    this.sendToMqtt(`schedule.${ALARMNAMES[i]}`, this.alarmStates[i]);
+                    await this.setStateAndPublish(`schedule.${ALARMNAMES[i]}`, this.alarmStates[i]);
                 }
 
                 await this.checkNewAlarmTime("templateLoad");
@@ -1288,8 +1294,7 @@ class Alarmclock extends utils.Adapter {
     private async templateSave(id: number): Promise<void> {
         this.log.debug(`templateSave(${id})`);
 
-        await this.setState(`template.${id}_data`, JSON.stringify(this.alarmStates), true);
-        this.sendToMqtt(`template.${id}_data`, JSON.stringify(this.alarmStates));
+        await this.setStateAndPublish(`template.${id}_data`, JSON.stringify(this.alarmStates));
     }
 
     /**
