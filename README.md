@@ -280,7 +280,7 @@ Controlling the alarm clock via the MQTT-Broker.
 
 ### 0.0.4 (2026-11-19)
 
-- (Volker Ganswind) Sentry deaktiviert
+- (Volker Ganswind) Sentry disabled
 
 ### 0.0.3 (2026-11-19)
 

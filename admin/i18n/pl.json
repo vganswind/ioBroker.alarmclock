@@ -27,14 +27,14 @@
     "Maximum number of entries in the wake-up delay history": "Maksymalna liczba wpisów w historii opóźnień wybudzania",
 
     "MQTT-Broker Settings": "Ustawienia MQTT-Brokera",
-    "Here you can configure the settings for the mqtt of the alarm clock.": "Tutaj możesz skonfigurować ustawienia MQTT budzika.",
+    "Here you can configure the settings for the MQTT of the alarm clock.": "Tutaj możesz skonfigurować ustawienia MQTT budzika.",
     "Select the MQTT instance": "Wybierz instancję MQTT",
     "Select the instance that publish the MQTT data.": "Wybierz instancję, która publikuje dane MQTT.",
     "The MQTT-publish Topic": "Temat publikacji MQTT",
     "Input the Topic for the publish the values": "Wprowadź temat, w którym chcesz opublikować wartości",
 
     "Action settings": "Ustawienia akcji",
-    "Here you can configure the settings for the object values to be set white the alarm clock states changed.": "Tutaj możesz skonfigurować ustawienia wartości obiektów, które mają zostać ustawione na biały kolor po zmianie stanu budzika.",
+    "Here you can configure the settings for the object values to be set white the alarm clock states changed.": "Tutaj możesz skonfigurować ustawienia wartości obiektów, które mają zostać ustawione na biały, gdy zmienią się stany budzika.",
     "The actions that are to be carried out": "Działania, które mają zostać wykonane",
     "Type": "Typ",
     "Object": "Identyfikator obiektu",

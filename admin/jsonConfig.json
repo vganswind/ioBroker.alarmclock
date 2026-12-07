@@ -183,7 +183,7 @@
             "md": 6,
             "lg": 6,
             "xl": 3,
-            "label": "The mqtt-publish Topic",
+            "label": "The MQTT-publish Topic",
             "tooltip": "Input the Topic for the publish the values",
             "default": ""
         },
