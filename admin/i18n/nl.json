@@ -32,6 +32,8 @@
     "Select the instance that publish the MQTT data.": "Selecteer de instantie die de MQTT-gegevens publiceert.",
     "The MQTT-publish Topic": "Het MQTT-publicatieonderwerp",
     "Input the Topic for the publish the values": "Voer het onderwerp in voor het publiceren van de waarden.",
+    "The format for publishing date-time values via MQTT": "Het formaat voor het publiceren van datum-tijdwaarden via MQTT.",
+    "Specify the format for the display of date and time values.": "Geef het formaat op voor de weergave van datum- en tijdwaarden.",
 
     "Action settings": "Actie-instellingen",
     "Here you can configure the settings for the object values to be set white the alarm clock states changed.": "Hier kunt u de instellingen configureren voor de objectwaarden die moeten worden ingesteld wanneer de alarmstatus verandert.",

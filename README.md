@@ -262,6 +262,7 @@ Controlling the alarm clock via the MQTT-Broker.
 
 ### **WORK IN PROGRESS**
 
+- (Volker Ganswind) Made MQTT-date format configurable
 - (Volker Ganswind) Minor code optimizations
 - (Volker Ganswind) Optimization of database accesses
 - (Volker Ganswind) Change to the formatting of date values ​​in MQTT.

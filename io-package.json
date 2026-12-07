@@ -30,17 +30,17 @@
         "zh-cn": "增加了对公共假日适配器的支持\n增加了对 MQTT-Client-Adapter 的支持\n小错误修复"
       },
       "0.0.4": {
-        "en": "Sentry deaktiviert",
+        "en": "Sentry disabled",
         "de": "Sentry deaktiviert",
-        "ru": "Часовой деактивирован",
-        "pt": "Sentry desativado",
-        "nl": "Sentry is gedeactiveerd",
-        "fr": "Sentry désactivé",
-        "it": "Sentry disattivato",
-        "es": "Sentry desactivado",
-        "pl": "Sentry wyłączony",
-        "uk": "Сентрі вимкнено",
-        "zh-cn": "Sentry 已停用"
+        "ru": "Часовой выведен из строя",
+        "pt": "Sentinela desativada",
+        "nl": "Bewaker uitgeschakeld",
+        "fr": "Sentinelle désactivée",
+        "it": "Sentinella disattivata",
+        "es": "Centinela desactivado",
+        "pl": "Wartownik wyłączony",
+        "uk": "Вартовий вимкнено",
+        "zh-cn": "哨兵已禁用"
       },
       "0.0.3": {
         "en": "Formatted remaining time added",
@@ -150,7 +150,8 @@
     ]
   },
   "native": {
-    "maxWakeDelayHistory": 30
+    "maxWakeDelayHistory": 30,
+    "mqttDateFormat": "DD.MM.YYYY hh:mm:ss"
   },
   "objects": [],
   "instanceObjects": []

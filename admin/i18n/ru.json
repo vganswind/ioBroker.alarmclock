@@ -32,6 +32,8 @@
     "Select the instance that publish the MQTT data.": "Выберите экземпляр, который публикует данные MQTT.",
     "The MQTT-publish Topic": "Тема публикации MQTT",
     "Input the Topic for the publish the values": "Укажите тему для публикации значений.",
+    "The format for publishing date-time values via MQTT": "TФормат публикации значений даты и времени через MQTT",
+    "Specify the format for the display of date and time values.": "Укажите формат отображения дат и времени.",
 
     "Action settings": "Настройки действий",
     "Here you can configure the settings for the object values to be set white the alarm clock states changed.": "Здесь вы можете настроить параметры значений объекта, которые будут устанавливаться при изменении состояния будильника.",

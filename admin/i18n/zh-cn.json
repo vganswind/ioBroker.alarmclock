@@ -32,6 +32,8 @@
     "Select the instance that publish the MQTT data.": "选择发布 MQTT 数据的实例。",
     "The MQTT-publish Topic": "MQTT 发布主题",
     "Input the Topic for the publish the values": "输入要发布值的主题",
+    "The format for publishing date-time values via MQTT": "通过 MQTT 发布日期时间值的格式",
+    "Specify the format for the display of date and time values.": "指定日期和时间值的显示格式。",
 
     "Action settings": "操作设置",
     "Here you can configure the settings for the object values to be set white the alarm clock states changed.": "在这里，您可以配置闹钟状态改变时要设置的对象值。",

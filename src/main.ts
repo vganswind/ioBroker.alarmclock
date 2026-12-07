@@ -8,7 +8,6 @@ import * as utils from "@iobroker/adapter-core";
 import {
     ALARMNAMES,
     ALARMTIME,
-    DATEFORMAT,
     EVALUATESTATEINTERVAL,
     STATE,
     UPDATECOUNTDOWNSINTERVAL,
@@ -170,6 +169,10 @@ class Alarmclock extends utils.Adapter {
             for (let i = 1; i <= 5; i++) {
                 this.subscribeForeignStates(`${key}.action.template_${i}_load`);
                 this.subscribeForeignStates(`${key}.action.template_${i}_save`);
+            }
+
+            if (this.config.mqttDateFormat || this.config.mqttDateFormat === "") {
+                this.config.mqttDateFormat = "DD.MM.YYYY hh:mm:ss";
             }
         }
 
@@ -344,7 +347,7 @@ class Alarmclock extends utils.Adapter {
     private async setDateStateAndPublish(key: string, date: Date | undefined): Promise<void> {
         if (date) {
             await this.setState(key, date.toISOString(), true);
-            this.sendToMqtt(key, this.formatDate(date, DATEFORMAT));
+            this.sendToMqtt(key, this.formatDate(date, this.config.mqttDateFormat));
         } else {
             await this.setStateAndPublish(key, "");
         }
@@ -650,8 +653,7 @@ class Alarmclock extends utils.Adapter {
 
         if (this.alarmStartTime) {
             const wakeDelay = Math.round((Date.now() - this.alarmStartTime) / 60000);
-            await this.setState("statistics.lastWakeup", new Date().toISOString(), true);
-            this.sendToMqtt("statistics.lastWakeup", this.formatDate(new Date(), DATEFORMAT));
+            await this.setDateStateAndPublish("statistics.lastWakeup", new Date());
 
             let history: number[] = [];
             // Einlesen der Historie der Aufwachverzögerungen

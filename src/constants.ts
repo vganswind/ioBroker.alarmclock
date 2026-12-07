@@ -57,6 +57,3 @@ export const ALARMNAMES = [
     "vacation",
     "holiday",
 ];
-
-/** Formatierung des Datums */
-export const DATEFORMAT = "DD.MM.YYYY hh:mm:ss";

@@ -33,6 +33,8 @@ declare global {
             mqttInstance: string;
             /** Name des MQTT-Topics */
             mqttTopic: string;
+            /** Formatierung des Datums beim senden über MQTT */
+            mqttDateFormat: string;
             /** Liste der Actions des Weckerstatus */
             actionEvents: {
                 /** Der Typ des Actions */

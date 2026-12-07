@@ -187,6 +187,17 @@
             "tooltip": "Input the Topic for the publish the values",
             "default": ""
         },
+        "mqttDateFormat": {
+            "type": "text",
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 6,
+            "xl": 3,
+            "label": "The format for publishing date-time values via MQTT",
+            "tooltip": "Specify the format for the display of date and time values.",
+            "default": ""
+        },
         "actionHeading": {
             "type": "header",
             "text": "Action settings",

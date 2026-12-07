@@ -32,6 +32,8 @@
     "Select the instance that publish the MQTT data.": "Selecione a instância que publica os dados MQTT.",
     "The MQTT-publish Topic": "O tópico de publicação MQTT",
     "Input the Topic for the publish the values": "Insira o tópico para publicar os valores.",
+    "The format for publishing date-time values via MQTT": "O formato para publicação de valores de data e hora via MQTT",
+    "Specify the format for the display of date and time values.": "Especifique o formato para a exibição dos valores de data e hora.",
 
     "Action settings": "Configurações de ação",
     "Here you can configure the settings for the object values to be set white the alarm clock states changed.": "Aqui você pode configurar as definições dos valores do objeto a serem definidos quando os estados do despertador forem alterados.",

@@ -137,6 +137,9 @@ class Alarmclock extends utils.Adapter {
         this.subscribeForeignStates(`${key}.action.template_${i}_load`);
         this.subscribeForeignStates(`${key}.action.template_${i}_save`);
       }
+      if (this.config.mqttDateFormat || this.config.mqttDateFormat === "") {
+        this.config.mqttDateFormat = "DD.MM.YYYY hh:mm:ss";
+      }
     }
     this.updateCountdownsInterval = this.setInterval(() => this.updateCountdowns(), import_constants.UPDATECOUNTDOWNSINTERVAL);
     this.updateSunriseInterval = this.setInterval(() => this.updateSunrise(), import_constants.UPDATESUNRISEINTERVAL);
@@ -276,7 +279,7 @@ class Alarmclock extends utils.Adapter {
   async setDateStateAndPublish(key, date) {
     if (date) {
       await this.setState(key, date.toISOString(), true);
-      this.sendToMqtt(key, this.formatDate(date, import_constants.DATEFORMAT));
+      this.sendToMqtt(key, this.formatDate(date, this.config.mqttDateFormat));
     } else {
       await this.setStateAndPublish(key, "");
     }
@@ -529,8 +532,7 @@ class Alarmclock extends utils.Adapter {
     await this.incrementStat("stopCount");
     if (this.alarmStartTime) {
       const wakeDelay = Math.round((Date.now() - this.alarmStartTime) / 6e4);
-      await this.setState("statistics.lastWakeup", (/* @__PURE__ */ new Date()).toISOString(), true);
-      this.sendToMqtt("statistics.lastWakeup", this.formatDate(/* @__PURE__ */ new Date(), import_constants.DATEFORMAT));
+      await this.setDateStateAndPublish("statistics.lastWakeup", /* @__PURE__ */ new Date());
       let history = [];
       const historyState = await this.getStateAsync("statistics.wakeDelayHistory");
       if (historyState == null ? void 0 : historyState.val) {
