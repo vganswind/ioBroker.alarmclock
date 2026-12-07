@@ -6,7 +6,7 @@ import { STATE } from "./constants";
  * @param adapter Der AlarmClock-Adapter
  */
 export async function createStatesObjects(adapter: any): Promise<void> {
-    adapter.log.info(`createStatesObjects(${adapter})`);
+    adapter.log.debug(`createStatesObjects(${adapter})`);
 
     await adapter.setObjectNotExistsAsync("action", {
         type: "channel",
@@ -1160,7 +1160,7 @@ export async function createStatesObjects(adapter: any): Promise<void> {
             role: "state",
             read: true,
             write: false,
-            def: ["06:00", "06:00", "06:00", "06:00", "06:00", "08:00", "08:30", "10:30", "09:30"],
+            def: '["06:00", "06:00", "06:00", "06:00", "06:00", "08:00", "08:30", "10:30", "09:30"]',
         },
         native: {},
     });

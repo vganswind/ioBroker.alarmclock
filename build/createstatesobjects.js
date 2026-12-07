@@ -23,7 +23,7 @@ __export(createstatesobjects_exports, {
 module.exports = __toCommonJS(createstatesobjects_exports);
 var import_constants = require("./constants");
 async function createStatesObjects(adapter) {
-  adapter.log.info(`createStatesObjects(${adapter})`);
+  adapter.log.debug(`createStatesObjects(${adapter})`);
   await adapter.setObjectNotExistsAsync("action", {
     type: "channel",
     common: {
@@ -1130,7 +1130,7 @@ async function createStatesObjects(adapter) {
       role: "state",
       read: true,
       write: false,
-      def: ["06:00", "06:00", "06:00", "06:00", "06:00", "08:00", "08:30", "10:30", "09:30"]
+      def: '["06:00", "06:00", "06:00", "06:00", "06:00", "08:00", "08:30", "10:30", "09:30"]'
     },
     native: {}
   });
