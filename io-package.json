@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alarmclock",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "news": {
+      "0.0.7": {
+        "en": "Made MQTT-date format configurable\nMinor code optimizations\nOptimization of database accesses\nChange to the formatting of date values ​​in MQTT.",
+        "de": "MQTT-Datumsformat konfigurierbar\nKleine Code-Optimierungen\nOptimierung der Datenbankzugriffe\nFormatieren Sie Datumswerte in MQTT.",
+        "ru": "Сделан формат MQTT-Date настраиваемым\nНезначительные оптимизации кода\nОптимизация доступа к базе данных\nПерейдите к форматированию значений дат в MQTT.",
+        "pt": "Configurado o formato MQTT-Date\nPequenas otimizações\nOtimização do acesso à base de dados\nMude a formatação dos valores de data no MQTT.",
+        "nl": "MQTT-datumformaat configureerbaar gemaakt\nKleine code-optimalisaties\nOptimalisatie van toegang tot databases\nWijziging in de opmaak van datumwaarden in MQTT.",
+        "fr": "Format MQTT-Date configurable\nLégères optimisations de code\nOptimisation des accès aux bases de données\nModifier le formatage des valeurs de date dans MQTT.",
+        "it": "Formato MQTT-Date configurabile\nPiccole ottimizzazioni\nOttimizzare gli accessi al database\nPassa al formato dei valori di data in MQTT.",
+        "es": "Hizo configurable el formato MQTT-Date\nPequeñas optimizaciones de código\nOptimización del acceso a bases de datos\nCambio al formato de los valores de fecha en MQTT.",
+        "pl": "Konfigurowalny format daty MQTT\nDrobne optymalizacje kodu\nOptymalizacja dostępu do baz danych\nZmień formatowanie wartości dat w MQTT.",
+        "uk": "Зроблено налаштування формату MQTT-date\nНезначні оптимізації коду\nОптимізація доступу до баз даних\nЗміна форматування значень дати в MQTT.",
+        "zh-cn": "使 MQTT 日期格式可配置\n小幅代码优化\n数据库访问的优化\n在 MQTT 中更改日期值的格式。"
+      },
       "0.0.6": {
         "en": "Added support for Actions for Alarmclock-States\nAdded support for Actions for light alarm clock\nAdded templates for wake-up times",
         "de": "Unterstützung für Alarm-State-Aktionen hinzugefügt\nUnterstützung für Lichtwecker hinzugefügt\nVorlagen für Weckzeiten hinzugefügt",
