@@ -3,18 +3,24 @@ updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: monthly
+      interval: daily
       time: "00:05"
       timezone: Europe/Berlin
     open-pull-requests-limit: 15
     assignees:
       - vganswind
     versioning-strategy: increase
+    cooldown:
+      default-days: 7
+    ignore:
+      # @types/node must match the oldest supported Node.js version
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: monthly
+      interval: weekly
       time: "00:05"
       timezone: Europe/Berlin
     open-pull-requests-limit: 15
