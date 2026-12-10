@@ -262,6 +262,7 @@ Controlling the alarm clock via the MQTT-Broker.
 
 ### **WORK IN PROGRESS**
 
+- (Volker Ganswind) Ignoring the wake-up time calculation during ALARM, PREALARM, and SNOOZE status
 - (Volker Ganswind) Made Fixed an error in the MQTT 'Snooze' and 'Stop' commands
 
 ### 0.0.7 (2026-12-08)

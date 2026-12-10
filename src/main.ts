@@ -90,6 +90,12 @@ class Alarmclock extends utils.Adapter {
         this.config_skipNext = (await this.getStateAsync("config.skipNext"))?.val === true || false;
         this.config_snoozeMinutes = Number((await this.getStateAsync("config.snoozeMinutes"))?.val || 10);
         this.runtime_state = (await this.getStateAsync("runtime.state"))?.val?.toString() || STATE.DISABLED;
+        const nextAlarm_state = await this.getStateAsync("runtime.nextAlarm");
+        this.runtime_nextAlarm = nextAlarm_state?.val ? new Date(nextAlarm_state.val.toString()) : undefined;
+        const nextPreAlarm_state = await this.getStateAsync("runtime.nextPreAlarm");
+        this.runtime_nextPreAlarm = nextPreAlarm_state?.val ? new Date(nextPreAlarm_state.val.toString()) : undefined;
+        const snoozeUntil_state = await this.getStateAsync("runtime.snoozeUntil");
+        this.runtime_snoozeUntil = snoozeUntil_state?.val ? new Date(snoozeUntil_state.val.toString()) : undefined;
 
         // Wecker-Vorlagen
         for (let i = 1; i <= 5; i++) {
@@ -294,6 +300,15 @@ class Alarmclock extends utils.Adapter {
         this.log.debug(`checkNewAlarmTime(${name})`);
 
         if (this.config_enabled) {
+            if (
+                this.runtime_state === STATE.TRIGGERED ||
+                this.runtime_state === STATE.PREALARM ||
+                this.runtime_state === STATE.SNOOZE
+            ) {
+                this.log.debug(`abort checkNewAlarmTime: ${this.runtime_state}`);
+                return;
+            }
+
             const now = new Date();
             const alarm = new Date();
             alarm.setHours(0, 0, 0, 0);

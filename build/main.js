@@ -91,6 +91,12 @@ class Alarmclock extends utils.Adapter {
     this.config_skipNext = ((_c = await this.getStateAsync("config.skipNext")) == null ? void 0 : _c.val) === true || false;
     this.config_snoozeMinutes = Number(((_d = await this.getStateAsync("config.snoozeMinutes")) == null ? void 0 : _d.val) || 10);
     this.runtime_state = ((_f = (_e = await this.getStateAsync("runtime.state")) == null ? void 0 : _e.val) == null ? void 0 : _f.toString()) || import_constants.STATE.DISABLED;
+    const nextAlarm_state = await this.getStateAsync("runtime.nextAlarm");
+    this.runtime_nextAlarm = (nextAlarm_state == null ? void 0 : nextAlarm_state.val) ? new Date(nextAlarm_state.val.toString()) : void 0;
+    const nextPreAlarm_state = await this.getStateAsync("runtime.nextPreAlarm");
+    this.runtime_nextPreAlarm = (nextPreAlarm_state == null ? void 0 : nextPreAlarm_state.val) ? new Date(nextPreAlarm_state.val.toString()) : void 0;
+    const snoozeUntil_state = await this.getStateAsync("runtime.snoozeUntil");
+    this.runtime_snoozeUntil = (snoozeUntil_state == null ? void 0 : snoozeUntil_state.val) ? new Date(snoozeUntil_state.val.toString()) : void 0;
     for (let i = 1; i <= 5; i++) {
       this.subscribeStates(`template.${i}_load`);
       this.subscribeStates(`template.${i}_save`);
@@ -236,6 +242,10 @@ class Alarmclock extends utils.Adapter {
   async checkNewAlarmTime(name = "") {
     this.log.debug(`checkNewAlarmTime(${name})`);
     if (this.config_enabled) {
+      if (this.runtime_state === import_constants.STATE.TRIGGERED || this.runtime_state === import_constants.STATE.PREALARM || this.runtime_state === import_constants.STATE.SNOOZE) {
+        this.log.debug(`abort checkNewAlarmTime: ${this.runtime_state}`);
+        return;
+      }
       const now = /* @__PURE__ */ new Date();
       const alarm = /* @__PURE__ */ new Date();
       alarm.setHours(0, 0, 0, 0);
