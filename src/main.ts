@@ -632,7 +632,7 @@ class Alarmclock extends utils.Adapter {
 
         if (!this.alarmStartTime) {
             this.alarmStartTime = Date.now();
-            await this.setStateAndPublish("statistics.lastAlarm", new Date());
+            await this.setDateStateAndPublish("statistics.lastAlarm", new Date());
         }
 
         await this.incrementStat("alarmCount");
@@ -1157,12 +1157,14 @@ class Alarmclock extends utils.Adapter {
                 break;
             case `${key}.action.stop`:
                 if (state.val) {
-                    await this.setStateAndPublish("action.stop", false);
+                    await this.setState("action.stop", true);
+                    this.sendToMqtt("action.stop", false);
                 }
                 break;
             case `${key}.action.snooze`:
                 if (state.val) {
-                    await this.setStateAndPublish("action.snooze", false);
+                    await this.setState("action.snooze", true);
+                    this.sendToMqtt("action.snooze", false);
                 }
                 break;
             case `${key}.action.preAlarmMinutes`:

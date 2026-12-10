@@ -259,6 +259,11 @@ Controlling the alarm clock via the MQTT-Broker.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (Volker Ganswind) Made Fixed an error in the MQTT 'Snooze' and 'Stop' commands
+
 ### 0.0.7 (2026-12-08)
 
 - (Volker Ganswind) Made MQTT-date format configurable
