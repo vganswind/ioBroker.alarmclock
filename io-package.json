@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alarmclock",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "news": {
+      "0.0.8": {
+        "en": "Added modes for the remaining sleep time\nIgnoring the wake-up time calculation during ALARM, PREALARM, and SNOOZE status\nMade Fixed an error in the MQTT 'Snooze' and 'Stop' commands",
+        "de": "Modi für die Restschlafzeit hinzugefügt\nIgnorieren der Weckzeitberechnung im ALARM-, VORALARM- und SNOOZE-Status\nFehler in den MQTT-Befehlen 'Snooze' und 'Stop' behoben",
+        "ru": "Добавлены режимы на оставшееся время сна\nИгнорирование расчета времени пробуждения во время статусов ALARM, PREALARM и SNOOZE\nСделано Исправлена ошибка в командах MQTT 'Snooze' и 'Stop'",
+        "pt": "Mais modos para o resto do sono\nIgnorar o cálculo da hora de despertar nos status ALARM, PREALARM e SNOOZE\nCorrigido um erro nos comandos MQTT 'Snooze' e 'Stop'",
+        "nl": "Modi toegevoegd voor de resterende slaaptijd\nDe berekening van de wektijd tijdens de ALARM-, PREALARM- en SNOOZE-status wordt genegeerd\nGemaakt Een fout opgelost in de MQTT-opdrachten 'Snooze' en 'Stop'",
+        "fr": "Ajout de modes pour le temps de sommeil restant\nIgnorer le calcul de l'heure de réveil en mode ALARM, PREALARM et SNOOZE\nCorrection d'une erreur dans les commandes MQTT « Snooze » et « Stop »",
+        "it": "Aggiunte modalità per il sonno residuo\nIgnorare il calcolo dell'ora di sveglia in ALARM, PREALARM e SNOOZE\nRisolto un errore nei comandi MQTT «Snooze» e «Stop»",
+        "es": "Se han añadido modos para el resto del sueño\nIgnorando el cálculo de la hora de despertarse durante los estados ALARM, PREALARM y SNOOZE\nSe corrigió un error en los comandos «Snooze» y «Stop» de MQTT",
+        "pl": "Dodano tryby pozostałego czasu uśpienia\nIgnorowanie obliczania czasu budzenia podczas stanu ALARM, PREALARM i SNOOZE\nNaprawiono błąd w poleceniach MQTT „Snooze” i „Stop”",
+        "uk": "Додані режими для решти часу сну\nІгнорування розрахунку часу пробудження під час стану ALARM, PREALARM та SNOOZE\nВиправлено помилку в командах MQTT «Snooze» та «Stop»",
+        "zh-cn": "为剩余睡眠时间增加了模式\n在 ALARM、PREALARM 和 SNOOZE 状态下忽略唤醒时间的计算\n修复了 MQTT “暂停” 和 “停止” 命令中的错误"
+      },
       "0.0.7": {
         "en": "Made MQTT-date format configurable\nMinor code optimizations\nOptimization of database accesses\nChange to the formatting of date values ​​in MQTT.",
         "de": "MQTT-Datumsformat konfigurierbar\nKleine Code-Optimierungen\nOptimierung der Datenbankzugriffe\nFormatieren Sie Datumswerte in MQTT.",
@@ -80,19 +93,6 @@
         "pl": "Druga wersja",
         "uk": "Друга версія",
         "zh-cn": "第二版"
-      },
-      "0.0.1": {
-        "en": "initial release",
-        "de": "Erstveröffentlichung",
-        "ru": "Начальная версия",
-        "pt": "lançamento inicial",
-        "nl": "Eerste uitgave",
-        "fr": "Première version",
-        "it": "Versione iniziale",
-        "es": "Versión inicial",
-        "pl": "Pierwsze wydanie",
-        "uk": "Початкова версія",
-        "zh-cn": "首次出版"
       }
     },
     "titleLang": {
@@ -165,7 +165,17 @@
   "native": {
     "maxWakeDelayHistory": 30,
     "mqttDateFormat": "DD.MM.YYYY hh:mm:ss",
-    "sleepModeTimes": [{ "minutes": 600 }, { "minutes": 540 }, { "minutes": 480 }]
+    "sleepModeTimes": [
+      {
+        "minutes": 600
+      },
+      {
+        "minutes": 540
+      },
+      {
+        "minutes": 480
+      }
+    ]
   },
   "objects": [],
   "instanceObjects": []

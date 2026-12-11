@@ -262,8 +262,7 @@ Controlling the alarm clock via the MQTT-Broker.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.0.8 (2026-12-11)
 
 - (Volker Ganswind) Added modes for the remaining sleep time
 - (Volker Ganswind) Ignoring the wake-up time calculation during ALARM, PREALARM, and SNOOZE status
