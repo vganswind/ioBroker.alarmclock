@@ -45,5 +45,8 @@
     "Sunrise settings": "Ustawienia budzika świetlnego",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "Tutaj możesz skonfigurować ustawienia dla obiektów, dla których ma zostać ustawione białe światło budzika.",
     "Max": "Maksym",
-    "invert?": "odwracać?"
+    "invert?": "odwracać?",
+
+    "The minutes for each sleep mode": "Minuty dla każdego trybu uśpienia",
+    "Minutes": "Minuty"
 }

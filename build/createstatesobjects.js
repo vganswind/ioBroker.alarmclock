@@ -446,6 +446,30 @@ async function createStatesObjects(adapter) {
     },
     native: {}
   });
+  await adapter.setObjectNotExistsAsync("runtime.sleepTimeMode", {
+    type: "state",
+    common: {
+      name: {
+        en: "Mode for time remaining until the alarm",
+        de: "Modus f\xFCr die verbleibende Zeit bis zum Alarm",
+        ru: "\u0420\u0435\u0436\u0438\u043C \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u043E\u0441\u0442\u0430\u0432\u0448\u0435\u0433\u043E\u0441\u044F \u0432\u0440\u0435\u043C\u0435\u043D\u0438 \u0434\u043E \u0441\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u043D\u0438\u044F \u0431\u0443\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0430.",
+        pt: "Modo para o tempo restante at\xE9 o alarme",
+        nl: "Modus voor de resterende tijd tot het alarm",
+        fr: "Mode d'affichage du temps restant avant l'alarme",
+        it: "Modalit\xE0 per il tempo rimanente fino alla sveglia",
+        es: "Modo para el tiempo restante hasta la alarma",
+        pl: "Tryb czasu pozosta\u0142ego do alarmu",
+        uk: "\u0420\u0435\u0436\u0438\u043C \u0447\u0430\u0441\u0443, \u0449\u043E \u0437\u0430\u043B\u0438\u0448\u0438\u0432\u0441\u044F \u0434\u043E \u0431\u0443\u0434\u0438\u043B\u044C\u043D\u0438\u043A\u0430",
+        "zh-cn": "\u95F9\u949F\u5269\u4F59\u65F6\u95F4\u6A21\u5F0F"
+      },
+      type: "number",
+      role: "mode.time",
+      read: true,
+      write: false,
+      def: 0
+    },
+    native: {}
+  });
   await adapter.setObjectNotExistsAsync("runtime.snoozeUntil", {
     type: "state",
     common: {

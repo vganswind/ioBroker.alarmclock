@@ -57,6 +57,8 @@ declare global {
                 /** Das Event ist aktiviert */
                 enabled: boolean;
             }[];
+            /** Liste der Zeiten des Schlafmodi */
+            sleepModeTimes: { minutes: number }[];
         }
     }
 }

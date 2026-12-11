@@ -45,5 +45,8 @@
     "Sunrise settings": "Настройки светового будильника",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "Здесь вы можете настроить параметры объектов, которые будут отображаться белым цветом в световом будильнике.",
     "Max": "Макс",
-    "invert?": "инвертировать?"
+    "invert?": "инвертировать?",
+
+    "The minutes for each sleep mode": "Количество минут для каждого режима сна",
+    "Minutes": "Протокол"
 }

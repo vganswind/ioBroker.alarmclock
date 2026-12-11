@@ -182,6 +182,19 @@ class Alarmclock extends utils.Adapter {
             }
         }
 
+        // Prüfen der Konfiguration der Zeiten des Schlafmodi
+        if (
+            !this.config.sleepModeTimes ||
+            !Array.isArray(this.config.sleepModeTimes) ||
+            this.config.sleepModeTimes.length === 0 ||
+            !this.config.sleepModeTimes.every(v => Number.isFinite(v))
+        ) {
+            this.config.sleepModeTimes = [{ minutes: 600 }, { minutes: 540 }, { minutes: 480 }];
+        }
+        this.log.debug(
+            `Sleep mode times: ${this.config.sleepModeTimes.map((v: { minutes: number }) => v.minutes).join(", ")}`,
+        );
+
         // Erstelle die Interval-Timer
         this.updateCountdownsInterval = this.setInterval(() => this.updateCountdowns(), UPDATECOUNTDOWNSINTERVAL);
         this.updateSunriseInterval = this.setInterval(() => this.updateSunrise(), UPDATESUNRISEINTERVAL);
@@ -214,10 +227,15 @@ class Alarmclock extends utils.Adapter {
                 rest = 0;
             }
 
+            const sleepModeIndex = this.config.sleepModeTimes.findLastIndex(
+                (value: { minutes: number }) => value.minutes > rest / 60000,
+            );
+
             this.log.debug(
-                `Next alarm: ${this.runtime_nextAlarm.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min`,
+                `Next alarm: ${this.runtime_nextAlarm.toLocaleString()}, rest: ${Math.floor(rest / 60000)} min, mode: ${sleepModeIndex + 1}`,
             );
             await this.setCountdownTime("countdownAlarm", rest / 60000);
+            await this.setStateAndPublish("runtime.sleepTimeMode", sleepModeIndex + 1);
         }
 
         // Berechnen der Laufzeit bis zum Voralarm

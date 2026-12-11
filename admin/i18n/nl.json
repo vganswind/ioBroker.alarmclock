@@ -45,5 +45,8 @@
     "Sunrise settings": "Lichte wekkerinstellingen",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "Hier kunt u de instellingen configureren voor de objecten die als wit licht op de wekker moeten worden ingesteld.",
     "Max": "Max",
-    "invert?": "omkeren?"
+    "invert?": "omkeren?",
+
+    "The minutes for each sleep mode": "De minuten voor elke slaapstand",
+    "Minutes": "Notulen"
 }

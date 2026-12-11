@@ -368,6 +368,25 @@
             "min": 7,
             "max": 3650,
             "step": 1
+        },
+        "sleepModeTimes": {
+            "type": "table",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 10,
+            "lg": 7,
+            "xl": 7,
+            "label": "The minutes for each sleep mode",
+            "noDelete": false,
+            "items": [
+                {
+                    "type": "number",
+                    "attr": "minutes",
+                    "title": "Minutes"
+                }
+            ],
+            "default": [{ "minutes": 600 }, { "minutes": 540 }, { "minutes": 480 }]
         }
     }
 }

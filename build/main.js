@@ -147,6 +147,12 @@ class Alarmclock extends utils.Adapter {
         this.config.mqttDateFormat = "DD.MM.YYYY hh:mm:ss";
       }
     }
+    if (!this.config.sleepModeTimes || !Array.isArray(this.config.sleepModeTimes) || this.config.sleepModeTimes.length === 0 || !this.config.sleepModeTimes.every((v) => Number.isFinite(v))) {
+      this.config.sleepModeTimes = [{ minutes: 600 }, { minutes: 540 }, { minutes: 480 }];
+    }
+    this.log.debug(
+      `Sleep mode times: ${this.config.sleepModeTimes.map((v) => v.minutes).join(", ")}`
+    );
     this.updateCountdownsInterval = this.setInterval(() => this.updateCountdowns(), import_constants.UPDATECOUNTDOWNSINTERVAL);
     this.updateSunriseInterval = this.setInterval(() => this.updateSunrise(), import_constants.UPDATESUNRISEINTERVAL);
     this.evaluateStateInterval = this.setInterval(() => this.evaluateState(), import_constants.EVALUATESTATEINTERVAL);
@@ -169,10 +175,14 @@ class Alarmclock extends utils.Adapter {
       if (rest < 0) {
         rest = 0;
       }
+      const sleepModeIndex = this.config.sleepModeTimes.findLastIndex(
+        (value) => value.minutes > rest / 6e4
+      );
       this.log.debug(
-        `Next alarm: ${this.runtime_nextAlarm.toLocaleString()}, rest: ${Math.floor(rest / 6e4)} min`
+        `Next alarm: ${this.runtime_nextAlarm.toLocaleString()}, rest: ${Math.floor(rest / 6e4)} min, mode: ${sleepModeIndex + 1}`
       );
       await this.setCountdownTime("countdownAlarm", rest / 6e4);
+      await this.setStateAndPublish("runtime.sleepTimeMode", sleepModeIndex + 1);
     }
     if (this.runtime_nextPreAlarm) {
       let rest = this.runtime_nextPreAlarm.getTime() - now.getTime();

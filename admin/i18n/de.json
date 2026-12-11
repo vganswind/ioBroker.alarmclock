@@ -45,5 +45,8 @@
     "Sunrise settings": "Einstellungen für den Lichtwecker",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "Hier können Sie die Einstellungen für die Objekte konfigurieren, die im Zusammenhang mit dem Lichtwecker verwendet werden sollen.",
     "Max": "Max",
-    "invert?": "umkehren?"
+    "invert?": "umkehren?",
+
+    "The minutes for each sleep mode": "Die Minuten für jeden Schlafmodus",
+    "Minutes": "Minuten"
 }

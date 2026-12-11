@@ -164,7 +164,8 @@
   },
   "native": {
     "maxWakeDelayHistory": 30,
-    "mqttDateFormat": "DD.MM.YYYY hh:mm:ss"
+    "mqttDateFormat": "DD.MM.YYYY hh:mm:ss",
+    "sleepModeTimes": [{ "minutes": 600 }, { "minutes": 540 }, { "minutes": 480 }]
   },
   "objects": [],
   "instanceObjects": []

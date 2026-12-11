@@ -448,6 +448,31 @@ export async function createStatesObjects(adapter: any): Promise<void> {
         native: {},
     });
 
+    await adapter.setObjectNotExistsAsync("runtime.sleepTimeMode", {
+        type: "state",
+        common: {
+            name: {
+                en: "Mode for time remaining until the alarm",
+                de: "Modus für die verbleibende Zeit bis zum Alarm",
+                ru: "Режим отображения оставшегося времени до срабатывания будильника.",
+                pt: "Modo para o tempo restante até o alarme",
+                nl: "Modus voor de resterende tijd tot het alarm",
+                fr: "Mode d'affichage du temps restant avant l'alarme",
+                it: "Modalità per il tempo rimanente fino alla sveglia",
+                es: "Modo para el tiempo restante hasta la alarma",
+                pl: "Tryb czasu pozostałego do alarmu",
+                uk: "Режим часу, що залишився до будильника",
+                "zh-cn": "闹钟剩余时间模式",
+            },
+            type: "number",
+            role: "mode.time",
+            read: true,
+            write: false,
+            def: 0,
+        },
+        native: {},
+    });
+
     await adapter.setObjectNotExistsAsync("runtime.snoozeUntil", {
         type: "state",
         common: {

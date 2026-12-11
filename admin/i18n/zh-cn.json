@@ -45,5 +45,8 @@
     "Sunrise settings": "灯光闹钟设置",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "在这里，您可以配置要设置为白色灯光闹钟的对象设置。",
     "Max": "最大限度",
-    "invert?": "倒置？"
+    "invert?": "倒置？",
+
+    "The minutes for each sleep mode": "每种睡眠模式的分钟数",
+    "Minutes": "分钟"
 }

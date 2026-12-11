@@ -45,5 +45,8 @@
     "Sunrise settings": "Ajustes de la luz del despertador",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "Aquí puede configurar los ajustes para que los objetos se ilumine con el reloj despertador.",
     "Max": "Máximo",
-    "invert?": "¿invertir?"
+    "invert?": "¿invertir?",
+
+    "The minutes for each sleep mode": "Los minutos para cada modo de suspensión",
+    "Minutes": "Minutos"
 }

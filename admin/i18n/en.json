@@ -45,5 +45,8 @@
     "Sunrise settings": "Light alarm clock settings",
     "Here you can configure the settings for the objects to be set white the light alarm clock.": "Here you can configure the settings for the objects to be set white the light alarm clock.",
     "Max": "Max",
-    "invert?": "invert?"
+    "invert?": "invert?",
+
+    "The minutes for each sleep mode": "The minutes for each sleep mode",
+    "Minutes": "Minutes"
 }

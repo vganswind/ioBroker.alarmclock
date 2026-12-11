@@ -80,6 +80,7 @@ Here you can add actions to be executed by the light alarm clock.
 #### Miscellaneous
 
 Here, you can set the duration of the wake-up delay history.
+As well as configure the number of minutes for the individual remaining sleep time modes.
 
 ### Objects
 
@@ -101,7 +102,7 @@ Here, you can set the duration of the wake-up delay history.
 
 #### Runtime Values
 
-`countdownPreAlarm`, `countdownAlarm`, `countdownSnooze`, `sunriseBrightness`, and `sunriseProgress` are updated every 30 seconds.
+`countdownPreAlarm`, `countdownAlarm`, `countdownSnooze`, `sunriseBrightness`, `sunriseProgress` and `sleepTimeMode` are updated every 30 seconds.
 
 | Name                  | Function                                                        | Example                  |
 | --------------------- | --------------------------------------------------------------- | ------------------------ |
@@ -114,6 +115,7 @@ Here, you can set the duration of the wake-up delay history.
 | countdownSnoozeText   | Countdown until the end of the snooze period formatted as HH:mm | 08:22                    |
 | nextAlarm             | Next alarm                                                      | 2026-11-18T07:00:00.000Z |
 | nextPreAlarm          | Next pre-alarm                                                  | 2026-11-18T06:40:00.000Z |
+| sleepTimeMode         | Mode for time remaining until the alarm                         | 0                        |
 | snoozeUntil           | Snooze until                                                    | 2026-11-16T18:37:15.554Z |
 | state                 | State                                                           | ARMED                    |
 | sunriseBrightness     | Sunrise alarm brightness                                        | 21%                      |
@@ -204,6 +206,7 @@ Publishing alarm clock data to the MQTT-Broker.
 | &lt;TOPIC&gt;/runtime/countdownPreAlarmText | Formatted Time remaining until pre-alarm |
 | &lt;TOPIC&gt;/runtime/nextAlarm             | Next alarm                               |
 | &lt;TOPIC&gt;/runtime/nextPreAlarm          | Next pre-alarm                           |
+| &lt;TOPIC&gt;/runtime/sleepTimeMode         | Mode for time remaining until the alarm  |
 | &lt;TOPIC&gt;/runtime/state                 | State                                    |
 | &lt;TOPIC&gt;/runtime/sunriseBrightness     | Sunrise alarm brightness                 |
 | &lt;TOPIC&gt;/schedule/monday               | Wake-up time on monday                   |
@@ -262,6 +265,7 @@ Controlling the alarm clock via the MQTT-Broker.
 
 ### **WORK IN PROGRESS**
 
+- (Volker Ganswind) Added modes for the remaining sleep time
 - (Volker Ganswind) Ignoring the wake-up time calculation during ALARM, PREALARM, and SNOOZE status
 - (Volker Ganswind) Made Fixed an error in the MQTT 'Snooze' and 'Stop' commands
 
