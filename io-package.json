@@ -160,7 +160,10 @@
       {
         "admin": ">=7.6.20"
       }
-    ]
+    ],
+    "supportedMessages" : {
+      "stateUsages": true
+    }
   },
   "native": {
     "maxWakeDelayHistory": 30,

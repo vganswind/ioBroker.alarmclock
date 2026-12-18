@@ -51,6 +51,8 @@ class Alarmclock extends utils.Adapter {
   config_preAlarmMinutes = 25;
   /** Die Schlummerzeit in Minuten */
   config_snoozeMinutes = 9;
+  /** Array of state usage items */
+  stateUsageItems = [];
   /**
    * Der Klassen Konstruktor.
    *
@@ -63,6 +65,7 @@ class Alarmclock extends utils.Adapter {
     });
     this.on("ready", this.onReady.bind(this));
     this.on("stateChange", this.onStateChange.bind(this));
+    this.on("message", this.onMessage.bind(this));
     this.on("unload", this.onUnload.bind(this));
   }
   /**
@@ -110,17 +113,47 @@ class Alarmclock extends utils.Adapter {
     this.log.debug(`Alarm states: ${JSON.stringify(this.alarmStates)}`);
     if (this.config.vacationInstance && this.config.vacationInstance !== "" && this.config.vacationEvents && this.config.vacationEvents.length > 0) {
       this.subscribeForeignStates(`${this.config.vacationInstance}.data.table`);
+      this.addStateUsageItem(
+        `${this.config.vacationInstance}.data.table`,
+        ["trigger", "read"],
+        ["Urlaubskalender"]
+      );
     }
     if (this.config.holidayInstance && this.config.holidayInstance !== "") {
       this.subscribeForeignStates(`${this.config.holidayInstance}.today.boolean`);
       this.subscribeForeignStates(`${this.config.holidayInstance}.tomorrow.boolean`);
+      this.addStateUsageItem(
+        `${this.config.holidayInstance}.today.boolean`,
+        ["trigger", "read"],
+        ["Feiertagskalender"]
+      );
+      this.addStateUsageItem(
+        `${this.config.holidayInstance}.tomorrow.boolean`,
+        ["trigger", "read"],
+        ["Feiertagskalender"]
+      );
     }
     if (this.config.publicHolidaysInstance && this.config.publicHolidaysInstance !== "") {
       this.subscribeForeignStates(`${this.config.publicHolidaysInstance}.today.isHoliday`);
       this.subscribeForeignStates(`${this.config.publicHolidaysInstance}.tomorrow.isHoliday`);
+      this.addStateUsageItem(
+        `${this.config.publicHolidaysInstance}.today.isHoliday`,
+        ["trigger", "read"],
+        ["Feiertagskalender"]
+      );
+      this.addStateUsageItem(
+        `${this.config.publicHolidaysInstance}.tomorrow.isHoliday`,
+        ["trigger", "read"],
+        ["Feiertagskalender"]
+      );
     }
     if (this.config.appointmentInstance && this.config.appointmentInstance !== "" && this.config.appointmentEvents && this.config.appointmentEvents.length > 0) {
       this.subscribeForeignStates(`${this.config.appointmentInstance}.data.table`);
+      this.addStateUsageItem(
+        `${this.config.appointmentInstance}.data.table`,
+        ["trigger", "read"],
+        ["Weckerkalender"]
+      );
     }
     if (this.config.mqttInstance && this.config.mqttInstance !== "" && this.config.mqttTopic && this.config.mqttTopic !== "") {
       const key = `${this.config.mqttInstance}.${this.config.mqttTopic}`.replaceAll("/", ".");
@@ -139,13 +172,149 @@ class Alarmclock extends utils.Adapter {
       this.subscribeForeignStates(`${key}.action.sunday`);
       this.subscribeForeignStates(`${key}.action.holiday`);
       this.subscribeForeignStates(`${key}.action.vacation`);
+      const link = `#tab-objects/select/${this.namespace}`;
+      this.addStateUsageItem(`${key}.action.enabled`, ["trigger"], ["MQTT-IO", "Alarm aktivieren"], link);
+      this.addStateUsageItem(`${key}.action.skipNext`, ["trigger"], ["MQTT-IO", "Alarm \xFCberspringen"], link);
+      this.addStateUsageItem(`${key}.action.snooze`, ["trigger"], ["MQTT-IO", "Alarm pausieren"], link);
+      this.addStateUsageItem(`${key}.action.stop`, ["trigger"], ["MQTT-IO", "Alarm stoppen"], link);
+      this.addStateUsageItem(`${key}.action.preAlarmMinutes`, ["trigger"], ["MQTT-IO", "Voralarmzeit"], link);
+      this.addStateUsageItem(`${key}.action.snoozeMinutes`, ["trigger"], ["MQTT-IO", "Snoozezeit"], link);
+      this.addStateUsageItem(`${key}.action.monday`, ["trigger"], ["MQTT-IO", "Weckzeit am Montag"], link);
+      this.addStateUsageItem(`${key}.action.tuesday`, ["trigger"], ["MQTT-IO", "Weckzeit am Dienstag"], link);
+      this.addStateUsageItem(`${key}.action.wednesday`, ["trigger"], ["MQTT-IO", "Weckzeit am Mittwoch"], link);
+      this.addStateUsageItem(`${key}.action.thursday`, ["trigger"], ["MQTT-IO", "Weckzeit am Donnerstag"], link);
+      this.addStateUsageItem(`${key}.action.friday`, ["trigger"], ["MQTT-IO", "Weckzeit am Freitag"], link);
+      this.addStateUsageItem(`${key}.action.saturday`, ["trigger"], ["MQTT-IO", "Weckzeit am Samstag"], link);
+      this.addStateUsageItem(`${key}.action.sunday`, ["trigger"], ["MQTT-IO", "Weckzeit am Sonntag"], link);
+      this.addStateUsageItem(`${key}.action.holiday`, ["trigger"], ["MQTT-IO", "Weckzeit am Feiertag"], link);
+      this.addStateUsageItem(`${key}.action.vacation`, ["trigger"], ["MQTT-IO", "Weckzeit im Urlaub"], link);
       for (let i = 1; i <= 5; i++) {
         this.subscribeForeignStates(`${key}.action.template_${i}_load`);
         this.subscribeForeignStates(`${key}.action.template_${i}_save`);
+        this.addStateUsageItem(
+          `${key}.action.template_${i}_load`,
+          ["trigger"],
+          ["MQTT-IO", `Wecker-Vorlage ${i} laden`],
+          link
+        );
+        this.addStateUsageItem(
+          `${key}.action.template_${i}_save`,
+          ["trigger"],
+          ["MQTT-IO", `Wecker-Vorlage ${i} speichern`],
+          link
+        );
       }
       if (this.config.mqttDateFormat || this.config.mqttDateFormat === "") {
         this.config.mqttDateFormat = "DD.MM.YYYY hh:mm:ss";
       }
+      this.addStateUsageItem(`${key}.runtime.active`, ["write"], ["MQTT-IO", "Alarm ist aktiv"], link);
+      this.addStateUsageItem(
+        `${key}.runtime.countdownAlarm`,
+        ["write"],
+        ["MQTT-IO", "Countdown bis zum Alarm"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.runtime.countdownAlarmText`,
+        ["write"],
+        ["MQTT-IO", "Formatierter Countdown bis zum Alarm"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.runtime.countdownPreAlarm`,
+        ["write"],
+        ["MQTT-IO", "Formatierter Countdown bis zum Voralarm"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.runtime.countdownPreAlarmText`,
+        ["write"],
+        ["MQTT-IO", "Formatierter Countdown bis zum Voralarm"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.runtime.countdownSnooze`,
+        ["write"],
+        ["MQTT-IO", "Formatierter Countdown bis zum Snooze"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.runtime.countdownSnoozeText`,
+        ["write"],
+        ["MQTT-IO", "Formatierter Countdown bis zum Snooze"],
+        link
+      );
+      this.addStateUsageItem(`${key}.runtime.nextAlarm`, ["write"], ["MQTT-IO", "N\xE4chster Alarm"], link);
+      this.addStateUsageItem(`${key}.runtime.nextPreAlarm`, ["write"], ["MQTT-IO", "N\xE4chster Voralarm"], link);
+      this.addStateUsageItem(`${key}.runtime.snoozeUntil`, ["write"], ["MQTT-IO", "Snooze bis"], link);
+      this.addStateUsageItem(`${key}.runtime.sleepMode`, ["write"], ["MQTT-IO", "Schlafmodus"], link);
+      this.addStateUsageItem(
+        `${key}.runtime.sleepTimeMode`,
+        ["write"],
+        ["MQTT-IO", "Restzeit Schlafmodus"],
+        link
+      );
+      this.addStateUsageItem(`${key}.runtime.state`, ["write"], ["MQTT-IO", "Weckerstatus"], link);
+      this.addStateUsageItem(
+        `${key}.runtime.sunriseBrightness`,
+        ["write"],
+        ["MQTT-IO", "Lichtwecker Helligkeit"],
+        link
+      );
+      this.addStateUsageItem(`${key}.schedule.monday`, ["write"], ["MQTT-IO", "Weckzeit am Montag"], link);
+      this.addStateUsageItem(`${key}.schedule.tuesday`, ["write"], ["MQTT-IO", "Weckzeit am Dienstag"], link);
+      this.addStateUsageItem(`${key}.schedule.wednesday`, ["write"], ["MQTT-IO", "Weckzeit am Mittwoch"], link);
+      this.addStateUsageItem(`${key}.schedule.thursday`, ["write"], ["MQTT-IO", "Weckzeit am Donnerstag"], link);
+      this.addStateUsageItem(`${key}.schedule.friday`, ["write"], ["MQTT-IO", "Weckzeit am Freitag"], link);
+      this.addStateUsageItem(`${key}.schedule.saturday`, ["write"], ["MQTT-IO", "Weckzeit am Samstag"], link);
+      this.addStateUsageItem(`${key}.schedule.sunday`, ["write"], ["MQTT-IO", "Weckzeit am Sonntag"], link);
+      this.addStateUsageItem(`${key}.schedule.holiday`, ["write"], ["MQTT-IO", "Weckzeit am Feiertag"], link);
+      this.addStateUsageItem(`${key}.schedule.vacation`, ["write"], ["MQTT-IO", "Weckzeit im Urlaub"], link);
+      this.addStateUsageItem(`${key}.statistics.alarmCount`, ["write"], ["MQTT-IO", "Anzahl der Alarme"], link);
+      this.addStateUsageItem(
+        `${key}.statistics.averageWakeDelay`,
+        ["write"],
+        ["MQTT-IO", "Durchschnittliche Aufwachverz\xF6gerung"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.statistics.bestWakeDelay`,
+        ["write"],
+        ["MQTT-IO", "Beste Aufwachverz\xF6gerung"],
+        link
+      );
+      this.addStateUsageItem(`${key}.statistics.errorCount`, ["write"], ["MQTT-IO", "Fehleranzahl"], link);
+      this.addStateUsageItem(`${key}.statistics.lastAlarm`, ["write"], ["MQTT-IO", "Letzter Alarm"], link);
+      this.addStateUsageItem(
+        `${key}.statistics.lastWakeDelay`,
+        ["write"],
+        ["MQTT-IO", "Letzte Aufwachverz\xF6gerung"],
+        link
+      );
+      this.addStateUsageItem(`${key}.statistics.lastWakeup`, ["write"], ["MQTT-IO", "Letzte Aufwachzeit"], link);
+      this.addStateUsageItem(`${key}.statistics.preAlarmCount`, ["write"], ["MQTT-IO", "Voralarmanzahl"], link);
+      this.addStateUsageItem(
+        `${key}.statistics.snoozeCount`,
+        ["write"],
+        ["MQTT-IO", "Anzahl der Schlummerphasen"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.statistics.stopCount`,
+        ["write"],
+        ["MQTT-IO", "Anzahl der gestoppten Alarme"],
+        link
+      );
+      this.addStateUsageItem(
+        `${key}.statistics.worstWakeDelay`,
+        ["write"],
+        ["MQTT-IO", "Schlimmste Aufwachverz\xF6gerung"],
+        link
+      );
+      this.addStateUsageItem(`${key}.config.enabled`, ["write"], ["MQTT-IO", "Alarm aktivieren"], link);
+      this.addStateUsageItem(`${key}.config.skipNext`, ["write"], ["MQTT-IO", "Alarm \xFCberspringen"], link);
+      this.addStateUsageItem(`${key}.config.snoozeMinutes`, ["write"], ["MQTT-IO", "Schlummerzeit"], link);
+      this.addStateUsageItem(`${key}.config.preAlarmMinutes`, ["write"], ["MQTT-IO", "Voralarmzeit"], link);
     }
     if (!this.config.sleepModeTimes || !Array.isArray(this.config.sleepModeTimes) || this.config.sleepModeTimes.length === 0 || !this.config.sleepModeTimes.every((v) => Number.isFinite(v))) {
       this.config.sleepModeTimes = [{ minutes: 600 }, { minutes: 540 }, { minutes: 480 }];
@@ -162,7 +331,34 @@ class Alarmclock extends utils.Adapter {
     if (!this.config.maxWakeDelayHistory || this.config.maxWakeDelayHistory < 7) {
       this.config.maxWakeDelayHistory = 30;
     }
+    if (this.config.actionEvents && this.config.actionEvents.length > 0) {
+      this.config.actionEvents.filter((e) => e.enabled === true).forEach((e) => {
+        this.addStateUsageItem(e.objectId, ["write"], ["Wecker-Status", e.type]);
+      });
+    }
+    if (this.config.sunriseEvents && this.config.sunriseEvents.length > 0) {
+      this.config.sunriseEvents.filter((e) => e.enabled === true).forEach((e) => {
+        this.addStateUsageItem(e.objectId, ["write"], ["Lichtwecker"]);
+      });
+    }
     this.log.info("Adapter is ready and running.");
+  }
+  /**
+   * Adds a state usage item.
+   *
+   * @param id The ID of the state.
+   * @param access The access rights for the state.
+   * @param where The location where the state is used.
+   * @param link The link to the configuration.
+   */
+  addStateUsageItem(id, access, where, link = `#tab-instances/config/system.adapter.${this.namespace}`) {
+    this.log.debug(`addStateUsageItem(${id}, ${JSON.stringify(access)}, ${JSON.stringify(where)}, ${link}`);
+    this.stateUsageItems.push({
+      id,
+      access,
+      where,
+      link
+    });
   }
   /**
    * Update the countdowns.
@@ -1146,6 +1342,53 @@ class Alarmclock extends utils.Adapter {
       }
     } else {
       this.log.debug(`state ${id} deleted`);
+    }
+  }
+  /**
+   * Some message was sent to this instance over message box. Used by email, pushover, text2speech, ...
+   * Using this method requires "common.messagebox" property to be set to true in io-package.json
+   *
+   * @param obj Message object
+   */
+  onMessage(obj) {
+    this.log.debug(`onMessage(${JSON.stringify(obj)})`);
+    if (typeof obj === "object" && obj.message) {
+      switch (obj.command) {
+        case "getStateUsages":
+          this.handleGetStateUsages(obj);
+          break;
+        default:
+          this.log.warn(`Unknown message command: ${obj.command}`);
+      }
+    }
+  }
+  /**
+   * Bearbeiten des getStateUsages-Request
+   *
+   * @param obj Message object
+   */
+  handleGetStateUsages(obj) {
+    this.log.debug(`handleGetStateUsages(${JSON.stringify(obj)})`);
+    let items;
+    if (obj.message.ids && obj.message.ids !== "") {
+      items = [];
+      this.stateUsageItems.filter((e) => e.id == obj.message.ids).forEach((e) => {
+        items.push(e);
+      });
+    } else {
+      items = this.stateUsageItems;
+    }
+    this.log.debug(`stateUsages = ${JSON.stringify(items)}`);
+    if (obj.callback) {
+      this.sendTo(
+        obj.from,
+        obj.command,
+        {
+          version: 1,
+          usages: items
+        },
+        obj.callback
+      );
     }
   }
 }
