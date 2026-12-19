@@ -141,6 +141,13 @@
                 },
                 {
                     "type": "checkbox",
+                    "attr": "isWorkday",
+                    "title": "Is workday?",
+                    "width": "15%",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
                     "attr": "enabled",
                     "title": "Active?",
                     "width": "15%",

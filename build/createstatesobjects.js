@@ -569,6 +569,30 @@ async function createStatesObjects(adapter) {
     },
     native: {}
   });
+  await adapter.setObjectNotExistsAsync("runtime.workdayAlert", {
+    type: "state",
+    common: {
+      name: {
+        en: "Is the alarm on a workday",
+        de: "Ist der Wecker an einem Arbeitstag?",
+        ru: "\u0421\u0440\u0430\u0431\u0430\u0442\u044B\u0432\u0430\u0435\u0442 \u043B\u0438 \u0431\u0443\u0434\u0438\u043B\u044C\u043D\u0438\u043A \u0432 \u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0434\u0435\u043D\u044C?",
+        pt: "O alarme toca em um dia \xFAtil.",
+        nl: "Gaat het alarm af op een werkdag?",
+        fr: "L'alarme sonne-t-elle un jour de travail ?",
+        it: "La sveglia \xE8 attiva in un giorno lavorativo?",
+        es: "\xBFSuena la alarma en un d\xEDa laborable?",
+        pl: "Czy alarm jest w dzie\u0144 roboczy?",
+        uk: "\u0427\u0438 \u0431\u0443\u0434\u0438\u043B\u044C\u043D\u0438\u043A \u043F\u0440\u0430\u0446\u044E\u0454 \u0432 \u0440\u043E\u0431\u043E\u0447\u0438\u0439 \u0434\u0435\u043D\u044C?",
+        "zh-cn": "\u5DE5\u4F5C\u65E5\u95F9\u949F\u54CD\u4E86\u5417\uFF1F"
+      },
+      type: "boolean",
+      role: "indicator.status",
+      read: true,
+      write: false,
+      def: true
+    },
+    native: {}
+  });
   await adapter.setObjectNotExistsAsync("schedule", {
     type: "channel",
     common: {

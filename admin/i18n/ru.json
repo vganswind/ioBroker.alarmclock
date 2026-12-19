@@ -11,6 +11,7 @@
     "Here you can configure the settings for the vacation calendar of the alarm clock.": "Здесь можно настроить календарь отпусков для будильника.",
     "Select the instance that contains the vacation calendar data.": "Выберите экземпляр, содержащий данные календаря отпусков.",
     "Appointment name (e.g., 'Vacation' or 'Late shift')": "Название события (например, «Отпуск» или «Поздняя смена»)",
+    "Is workday?": "Является ли день рабочим?",
 
     "Appointment Calendar Settings": "Настройки календаря событий",
     "Here you can configure the settings for the appointment calendar of the alarm clock.": "Здесь можно настроить календарь событий для будильника.",

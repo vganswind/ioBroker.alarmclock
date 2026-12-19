@@ -53,6 +53,8 @@ class Alarmclock extends utils.Adapter {
   config_snoozeMinutes = 9;
   /** Array of state usage items */
   stateUsageItems = [];
+  /** Flag indicating if the next alarm is on a workday */
+  workdayAlert = false;
   /**
    * Der Klassen Konstruktor.
    *
@@ -476,6 +478,7 @@ class Alarmclock extends utils.Adapter {
       this.runtime_nextPreAlarm = pre;
       await this.setDateStateAndPublish("runtime.nextAlarm", alarm);
       this.runtime_nextAlarm = alarm;
+      await this.setStateAndPublish("runtime.workdayAlert", this.workdayAlert);
     } else {
       this.log.debug("Alarm is disabled, skipping new alarm time check.");
       await this.setDateStateAndPublish("runtime.nextPreAlarm", void 0);
@@ -517,6 +520,11 @@ class Alarmclock extends utils.Adapter {
    */
   checkWeekday(alert) {
     this.log.debug(`checkWeekday(${alert.toLocaleString()})`);
+    if (alert.getDay() === 0 || alert.getDay() === 6) {
+      this.workdayAlert = false;
+    } else {
+      this.workdayAlert = true;
+    }
     const id = (alert.getDay() + 6) % 7;
     this.calcDateWithTime(alert, this.alarmStates[id]);
     this.log.debug(`The alert date is ${alert.toLocaleDateString()}, time: ${this.alarmStates[id]}`);
@@ -545,6 +553,7 @@ class Alarmclock extends utils.Adapter {
         if ((vacationState == null ? void 0 : vacationState.val) === true) {
           this.log.debug(`Vacation event '${event.name}' active`);
           this.calcDateWithTime(alert, this.alarmStates[import_constants.ALARMTIME.VACATION]);
+          this.workdayAlert = false;
           break;
         }
       }
@@ -570,6 +579,7 @@ class Alarmclock extends utils.Adapter {
       if ((holidayState == null ? void 0 : holidayState.val) === true) {
         this.log.debug(`Holiday is active`);
         this.calcDateWithTime(alert, this.alarmStates[import_constants.ALARMTIME.HOLIDAY]);
+        this.workdayAlert = false;
       }
     } else {
       this.log.debug("holiday check disabled");
@@ -595,6 +605,7 @@ class Alarmclock extends utils.Adapter {
       if ((holidayState == null ? void 0 : holidayState.val) === true) {
         this.log.debug(`Holiday is active`);
         this.calcDateWithTime(alert, this.alarmStates[import_constants.ALARMTIME.HOLIDAY]);
+        this.workdayAlert = false;
       }
     } else {
       this.log.debug("public-holidays check disabled");
@@ -628,6 +639,9 @@ class Alarmclock extends utils.Adapter {
             if (eintrag !== void 0) {
               this.log.debug(`Appointment ${event.name} active`);
               this.calcDateWithTime(alert, this.formatDate(new Date(eintrag._date), "hh:mm"));
+              if (event.isWorkday !== void 0) {
+                this.workdayAlert = event.isWorkday;
+              }
               break;
             }
           }

@@ -16,6 +16,7 @@
     "Here you can configure the settings for the appointment calendar of the alarm clock.": "Tutaj możesz skonfigurować ustawienia kalendarza wydarzeń dla budzika.",
     "Select the instance that contains the wake-up times.": "Wybierz instancję zawierającą godziny pobudki.",
     "Event name (e.g., 'alarm' or 'alert')": "Nazwa wydarzenia (np. „alarm” lub „alert”)",
+    "Is workday?": "Czy jest to dzień roboczy?",
 
     "Select the iCal instance": "Wybierz instancję iCal",
     "The name of the appointment to be checked": "Nazwa wydarzenia, które ma być sprawdzane",

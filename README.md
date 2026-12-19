@@ -120,6 +120,7 @@ As well as configure the number of minutes for the individual remaining sleep ti
 | state                 | State                                                           | ARMED                    |
 | sunriseBrightness     | Sunrise alarm brightness                                        | 21%                      |
 | sunriseProgress       | Sunrise alarm progress                                          | 20.598%                  |
+| workdayAlert          | The alarm clock is for a workday                                | true                     |
 
 The state of the alarm clock can take on the following values:
 
@@ -209,6 +210,7 @@ Publishing alarm clock data to the MQTT-Broker.
 | &lt;TOPIC&gt;/runtime/sleepTimeMode         | Mode for time remaining until the alarm  |
 | &lt;TOPIC&gt;/runtime/state                 | State                                    |
 | &lt;TOPIC&gt;/runtime/sunriseBrightness     | Sunrise alarm brightness                 |
+| &lt;TOPIC&gt;/runtime/workdayAlert          | The alarm clock is for a workday         |
 | &lt;TOPIC&gt;/schedule/monday               | Wake-up time on monday                   |
 | &lt;TOPIC&gt;/schedule/tuesday              | Wake-up time on tuesday                  |
 | &lt;TOPIC&gt;/schedule/wednesday            | Wake-up time on wednesday                |
@@ -265,6 +267,7 @@ Controlling the alarm clock via the MQTT-Broker.
 
 ### **WORK IN PROGRESS**
 
+- (Volker Ganswind) Adding the value for the alarm clock detection of a workday
 - (Volker Ganswind) Added processing of stateUsages-messages
 
 ### 0.0.8 (2026-12-11)

@@ -16,6 +16,7 @@
     "Here you can configure the settings for the appointment calendar of the alarm clock.": "Hier kun je de instellingen voor de afsprakenkalender van de wekker configureren.",
     "Select the instance that contains the wake-up times.": "Selecteer de instantie die de wektijden bevat.",
     "Event name (e.g., 'alarm' or 'alert')": "Naam van de gebeurtenis (bijv. 'alarm' of 'melding')",
+    "Is workday?": "Is het een werkdag?",
 
     "Select the iCal instance": "Selecteer de iCal-instantie",
     "The name of the appointment to be checked": "De naam van de afspraak die gecontroleerd moet worden",

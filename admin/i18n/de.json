@@ -16,6 +16,7 @@
     "Here you can configure the settings for the appointment calendar of the alarm clock.": "Hier können Sie die Einstellungen für den Kalender für den Weckzeit des Weckers konfigurieren.",
     "Select the instance that contains the wake-up times.": "Wähle die Instanz aus, der die Weckzeiten enthält.",
     "Event name (e.g., 'alarm' or 'alert')": "Terminname (z.B. 'Wecker' oder 'Alarm')",
+    "Is workday?": "Ist Arbeitstag?",
 
     "Select the iCal instance": "Die iCal-Instanz auswählen",
     "The name of the appointment to be checked": "Der zu prüfende Namen des Termins",

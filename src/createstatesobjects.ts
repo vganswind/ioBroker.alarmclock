@@ -576,6 +576,31 @@ export async function createStatesObjects(adapter: any): Promise<void> {
         native: {},
     });
 
+    await adapter.setObjectNotExistsAsync("runtime.workdayAlert", {
+        type: "state",
+        common: {
+            name: {
+                en: "Is the alarm on a workday",
+                de: "Ist der Wecker an einem Arbeitstag?",
+                ru: "Срабатывает ли будильник в рабочий день?",
+                pt: "O alarme toca em um dia útil.",
+                nl: "Gaat het alarm af op een werkdag?",
+                fr: "L'alarme sonne-t-elle un jour de travail ?",
+                it: "La sveglia è attiva in un giorno lavorativo?",
+                es: "¿Suena la alarma en un día laborable?",
+                pl: "Czy alarm jest w dzień roboczy?",
+                uk: "Чи будильник працює в робочий день?",
+                "zh-cn": "工作日闹钟响了吗？",
+            },
+            type: "boolean",
+            role: "indicator.status",
+            read: true,
+            write: false,
+            def: true,
+        },
+        native: {},
+    });
+
     await adapter.setObjectNotExistsAsync("schedule", {
         type: "channel",
         common: {

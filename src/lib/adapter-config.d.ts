@@ -24,6 +24,8 @@ declare global {
             appointmentEvents: {
                 /** Name des Termins */
                 name: string;
+                /** Der Termin ist ein Arbeitstag */
+                isWorkday: boolean;
                 /** Der Termin ist aktiviert */
                 enabled: boolean;
             }[];
