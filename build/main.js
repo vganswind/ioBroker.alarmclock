@@ -318,7 +318,9 @@ class Alarmclock extends utils.Adapter {
       this.addStateUsageItem(`${key}.config.snoozeMinutes`, ["write"], ["MQTT-IO", "Schlummerzeit"], link);
       this.addStateUsageItem(`${key}.config.preAlarmMinutes`, ["write"], ["MQTT-IO", "Voralarmzeit"], link);
     }
-    if (!this.config.sleepModeTimes || !Array.isArray(this.config.sleepModeTimes) || this.config.sleepModeTimes.length === 0 || !this.config.sleepModeTimes.every((v) => Number.isFinite(v))) {
+    if (!this.config.sleepModeTimes || !Array.isArray(this.config.sleepModeTimes) || this.config.sleepModeTimes.length === 0 || !this.config.sleepModeTimes.every(
+      (v) => v !== null && typeof v === "object" && Number.isFinite(v.minutes) && v.minutes >= 0
+    )) {
       this.config.sleepModeTimes = [{ minutes: 600 }, { minutes: 540 }, { minutes: 480 }];
     }
     this.log.debug(

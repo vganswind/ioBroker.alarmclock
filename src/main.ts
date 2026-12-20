@@ -363,7 +363,9 @@ class Alarmclock extends utils.Adapter {
             !this.config.sleepModeTimes ||
             !Array.isArray(this.config.sleepModeTimes) ||
             this.config.sleepModeTimes.length === 0 ||
-            !this.config.sleepModeTimes.every(v => Number.isFinite(v))
+            !this.config.sleepModeTimes.every(
+                v => v !== null && typeof v === "object" && Number.isFinite(v.minutes) && v.minutes >= 0,
+            )
         ) {
             this.config.sleepModeTimes = [{ minutes: 600 }, { minutes: 540 }, { minutes: 480 }];
         }

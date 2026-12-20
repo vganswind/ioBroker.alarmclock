@@ -267,6 +267,7 @@ Controlling the alarm clock via the MQTT-Broker.
 
 ### **WORK IN PROGRESS**
 
+- (Volker Ganswind) Minor bug fixes
 - (Volker Ganswind) Adding the value for the alarm clock detection of a workday
 - (Volker Ganswind) Added processing of stateUsages-messages
 
