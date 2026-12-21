@@ -240,6 +240,12 @@ class Alarmclock extends utils.Adapter {
                     ["MQTT-IO", `Wecker-Vorlage ${i} speichern`],
                     link,
                 );
+                this.addStateUsageItem(
+                    `${key}.template.${i}_data`,
+                    ["write"],
+                    ["MQTT-IO", `Wecker-Vorlage ${i}`],
+                    link,
+                );
             }
 
             if (this.config.mqttDateFormat || this.config.mqttDateFormat === "") {
