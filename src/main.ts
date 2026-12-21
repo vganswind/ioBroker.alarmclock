@@ -299,6 +299,12 @@ class Alarmclock extends utils.Adapter {
                 ["MQTT-IO", "Lichtwecker Helligkeit"],
                 link,
             );
+            this.addStateUsageItem(
+                `${key}.runtime.workdayAlert`,
+                ["write"],
+                ["MQTT-IO", "Ist der Wecker an einem Arbeitstag?"],
+                link,
+            );
             this.addStateUsageItem(`${key}.schedule.monday`, ["write"], ["MQTT-IO", "Weckzeit am Montag"], link);
             this.addStateUsageItem(`${key}.schedule.tuesday`, ["write"], ["MQTT-IO", "Weckzeit am Dienstag"], link);
             this.addStateUsageItem(`${key}.schedule.wednesday`, ["write"], ["MQTT-IO", "Weckzeit am Mittwoch"], link);
