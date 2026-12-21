@@ -249,7 +249,6 @@ class Alarmclock extends utils.Adapter {
       this.addStateUsageItem(`${key}.runtime.nextAlarm`, ["write"], ["MQTT-IO", "N\xE4chster Alarm"], link);
       this.addStateUsageItem(`${key}.runtime.nextPreAlarm`, ["write"], ["MQTT-IO", "N\xE4chster Voralarm"], link);
       this.addStateUsageItem(`${key}.runtime.snoozeUntil`, ["write"], ["MQTT-IO", "Snooze bis"], link);
-      this.addStateUsageItem(`${key}.runtime.sleepMode`, ["write"], ["MQTT-IO", "Schlafmodus"], link);
       this.addStateUsageItem(
         `${key}.runtime.sleepTimeMode`,
         ["write"],
