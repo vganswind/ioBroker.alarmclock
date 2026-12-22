@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alarmclock",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "news": {
+      "0.0.9": {
+        "en": "Minor bug fixes\nAdding the value for the alarm clock detection of a workday\nAdded processing of stateUsages-messages",
+        "de": "Kleine Bugfixes\nWert für die Weckererkennung eines Arbeitstages hinzufügen\nStateUsages-Meldungen verarbeitet",
+        "ru": "Незначительные исправления ошибок\nДобавление значения для обнаружения будильника в течение рабочего дня\nДобавлена обработка сообщений StateUsages",
+        "pt": "Pequenos bugs\nSomando o valor da detecção de um dia útil no despertador\nMaior processamento de mensagens StateUsages",
+        "nl": "Kleine bugfixes\nDe waarde toevoegen voor de wekkerdetectie van een werkdag\nVerwerking van StateUsages-berichten toegevoegd",
+        "fr": "Corrections de bugs\nAjouter la valeur de détection du réveil d'une journée de travail\nAjout du traitement des messages StateUsages",
+        "it": "Bug fix minori\nAggiungere il valore della sveglia di un giorno lavorativo\nAggiunta elaborazione dei messaggi StateUses",
+        "es": "Correcciones menores\nAñadir el valor para la detección del despertador de un día de trabajo\nProcesamiento adicional de mensajes de uso",
+        "pl": "Drobne poprawki błędów\nDodawanie wartości wykrywania budzika dnia roboczego\nDodano przetwarzanie StateUsages-messages",
+        "uk": "Незначні виправлення помилок\nДодавання значення для виявлення будильника робочого дня\nДодана обробка державних повідомлень",
+        "zh-cn": "小错误修复\n为工作日的闹钟检测添加值\n增加了对状态/使用消息的处理"
+      },
       "0.0.8": {
         "en": "Added modes for the remaining sleep time\nIgnoring the wake-up time calculation during ALARM, PREALARM, and SNOOZE status\nMade Fixed an error in the MQTT 'Snooze' and 'Stop' commands",
         "de": "Modi für die Restschlafzeit hinzugefügt\nIgnorieren der Weckzeitberechnung im ALARM-, VORALARM- und SNOOZE-Status\nFehler in den MQTT-Befehlen 'Snooze' und 'Stop' behoben",
@@ -80,19 +93,6 @@
         "pl": "Dodano sformatowany pozostały czas",
         "uk": "Додано відформатований час, що залишився",
         "zh-cn": "已添加格式化剩余时间"
-      },
-      "0.0.2": {
-        "en": "Second version",
-        "de": "Zweite Version",
-        "ru": "Вторая версия",
-        "pt": "Segunda versão",
-        "nl": "Tweede versie",
-        "fr": "Deuxième version",
-        "it": "Seconda versione",
-        "es": "Segunda versión",
-        "pl": "Druga wersja",
-        "uk": "Друга версія",
-        "zh-cn": "第二版"
       }
     },
     "titleLang": {
@@ -161,7 +161,7 @@
         "admin": ">=7.6.20"
       }
     ],
-    "supportedMessages" : {
+    "supportedMessages": {
       "stateUsages": true
     }
   },
