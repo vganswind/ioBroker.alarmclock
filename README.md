@@ -316,6 +316,8 @@ Controlling the alarm clock via the MQTT-Broker.
 
 - (Volker Ganswind) initial release
 
+[Older changelogs can be found there](CHANGELOG_OLD.md)
+
 ## License
 
 MIT License
