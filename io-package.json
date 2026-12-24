@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "alarmclock",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "news": {
+      "0.0.10": {
+        "en": "Minor bug fixes",
+        "de": "Kleine Bugfixes",
+        "ru": "Незначительные исправления ошибок",
+        "pt": "Pequenos bugs",
+        "nl": "Kleine bugfixes",
+        "fr": "Corrections de bugs",
+        "it": "Bug fix minori",
+        "es": "Correcciones menores",
+        "pl": "Drobne poprawki błędów",
+        "uk": "Незначні виправлення помилок",
+        "zh-cn": "小错误修复"
+      },
       "0.0.9": {
         "en": "Minor bug fixes\nAdding the value for the alarm clock detection of a workday\nAdded processing of stateUsages-messages",
         "de": "Kleine Bugfixes\nWert für die Weckererkennung eines Arbeitstages hinzufügen\nStateUsages-Meldungen verarbeitet",
@@ -80,19 +93,6 @@
         "pl": "Wartownik wyłączony",
         "uk": "Вартовий вимкнено",
         "zh-cn": "哨兵已禁用"
-      },
-      "0.0.3": {
-        "en": "Formatted remaining time added",
-        "de": "Formatierte Restzeit hinzugefügt",
-        "ru": "Добавлено отформатированное оставшееся время",
-        "pt": "Tempo restante formatado",
-        "nl": "Geformatteerde resterende tijd toegevoegd",
-        "fr": "Temps restant formaté ajouté",
-        "it": "Tempo residuo formattato",
-        "es": "Tiempo restante formateado añadido",
-        "pl": "Dodano sformatowany pozostały czas",
-        "uk": "Додано відформатований час, що залишився",
-        "zh-cn": "已添加格式化剩余时间"
       }
     },
     "titleLang": {

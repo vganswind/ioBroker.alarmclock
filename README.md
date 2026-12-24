@@ -264,8 +264,7 @@ Controlling the alarm clock via the MQTT-Broker.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.0.10 (2026-12-24)
 
 - (Volker Ganswind) Minor bug fixes
 

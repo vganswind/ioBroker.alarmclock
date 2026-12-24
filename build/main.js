@@ -74,7 +74,6 @@ class Alarmclock extends utils.Adapter {
    * Is called when databases are connected and adapter received configuration.
    */
   async onReady() {
-    var _a, _b, _c, _d, _e, _f;
     await (0, import_createstatesobjects.createStatesObjects)(this);
     this.subscribeStates("action.snooze");
     this.subscribeStates("action.stop");
@@ -91,17 +90,17 @@ class Alarmclock extends utils.Adapter {
     this.subscribeStates("schedule.sunday");
     this.subscribeStates("schedule.vacation");
     this.subscribeStates("schedule.holiday");
-    this.config_enabled = ((_a = await this.getStateAsync("config.enabled")) == null ? void 0 : _a.val) === true || false;
-    this.config_preAlarmMinutes = Number(((_b = await this.getStateAsync("config.preAlarmMinutes")) == null ? void 0 : _b.val) || 25);
-    this.config_skipNext = ((_c = await this.getStateAsync("config.skipNext")) == null ? void 0 : _c.val) === true || false;
-    this.config_snoozeMinutes = Number(((_d = await this.getStateAsync("config.snoozeMinutes")) == null ? void 0 : _d.val) || 10);
-    this.runtime_state = ((_f = (_e = await this.getStateAsync("runtime.state")) == null ? void 0 : _e.val) == null ? void 0 : _f.toString()) || import_constants.STATE.DISABLED;
+    this.config_enabled = (await this.getStateAsync("config.enabled"))?.val === true || false;
+    this.config_preAlarmMinutes = Number((await this.getStateAsync("config.preAlarmMinutes"))?.val || 25);
+    this.config_skipNext = (await this.getStateAsync("config.skipNext"))?.val === true || false;
+    this.config_snoozeMinutes = Number((await this.getStateAsync("config.snoozeMinutes"))?.val || 10);
+    this.runtime_state = (await this.getStateAsync("runtime.state"))?.val?.toString() || import_constants.STATE.DISABLED;
     const nextAlarm_state = await this.getStateAsync("runtime.nextAlarm");
-    this.runtime_nextAlarm = (nextAlarm_state == null ? void 0 : nextAlarm_state.val) ? new Date(nextAlarm_state.val.toString()) : void 0;
+    this.runtime_nextAlarm = nextAlarm_state?.val ? new Date(nextAlarm_state.val.toString()) : void 0;
     const nextPreAlarm_state = await this.getStateAsync("runtime.nextPreAlarm");
-    this.runtime_nextPreAlarm = (nextPreAlarm_state == null ? void 0 : nextPreAlarm_state.val) ? new Date(nextPreAlarm_state.val.toString()) : void 0;
+    this.runtime_nextPreAlarm = nextPreAlarm_state?.val ? new Date(nextPreAlarm_state.val.toString()) : void 0;
     const snoozeUntil_state = await this.getStateAsync("runtime.snoozeUntil");
-    this.runtime_snoozeUntil = (snoozeUntil_state == null ? void 0 : snoozeUntil_state.val) ? new Date(snoozeUntil_state.val.toString()) : void 0;
+    this.runtime_snoozeUntil = snoozeUntil_state?.val ? new Date(snoozeUntil_state.val.toString()) : void 0;
     for (let i = 1; i <= 5; i++) {
       this.subscribeStates(`template.${i}_load`);
       this.subscribeStates(`template.${i}_save`);
@@ -563,7 +562,7 @@ class Alarmclock extends utils.Adapter {
           `${this.config.vacationInstance}.${key}.${event.name}`
         );
         this.log.debug(`vacation check result: ${JSON.stringify(vacationState)}`);
-        if ((vacationState == null ? void 0 : vacationState.val) === true) {
+        if (vacationState?.val === true) {
           this.log.debug(`Vacation event '${event.name}' active`);
           this.calcDateWithTime(alert, this.alarmStates[import_constants.ALARMTIME.VACATION]);
           this.workdayAlert = false;
@@ -589,7 +588,7 @@ class Alarmclock extends utils.Adapter {
       }
       const holidayState = await this.getForeignStateAsync(`${this.config.holidayInstance}.${key}.boolean`);
       this.log.debug(`holiday check result: ${JSON.stringify(holidayState)}`);
-      if ((holidayState == null ? void 0 : holidayState.val) === true) {
+      if (holidayState?.val === true) {
         this.log.debug(`Holiday is active`);
         this.calcDateWithTime(alert, this.alarmStates[import_constants.ALARMTIME.HOLIDAY]);
         this.workdayAlert = false;
@@ -615,7 +614,7 @@ class Alarmclock extends utils.Adapter {
         `${this.config.publicHolidaysInstance}.${key}.isHoliday`
       );
       this.log.debug(`holiday check result: ${JSON.stringify(holidayState)}`);
-      if ((holidayState == null ? void 0 : holidayState.val) === true) {
+      if (holidayState?.val === true) {
         this.log.debug(`Holiday is active`);
         this.calcDateWithTime(alert, this.alarmStates[import_constants.ALARMTIME.HOLIDAY]);
         this.workdayAlert = false;
@@ -705,9 +704,8 @@ class Alarmclock extends utils.Adapter {
    * @param key Der Name des Wertes
    */
   async incrementStat(key) {
-    var _a;
     this.log.debug(`incrementStat(${key})`);
-    const value = Number(((_a = await this.getStateAsync(`statistics.${key}`)) == null ? void 0 : _a.val) || 0);
+    const value = Number((await this.getStateAsync(`statistics.${key}`))?.val || 0);
     await this.setStateAndPublish(`statistics.${key}`, value + 1);
   }
   /**
@@ -778,7 +776,7 @@ class Alarmclock extends utils.Adapter {
       await this.setDateStateAndPublish("statistics.lastWakeup", /* @__PURE__ */ new Date());
       let history = [];
       const historyState = await this.getStateAsync("statistics.wakeDelayHistory");
-      if (historyState == null ? void 0 : historyState.val) {
+      if (historyState?.val) {
         try {
           history = JSON.parse(historyState.val.toString());
           if (!Array.isArray(history)) {
@@ -880,14 +878,13 @@ class Alarmclock extends utils.Adapter {
    * @throws {Error} Wenn die Alarm-ID ungültig ist.
    */
   async checkStateUpdateNewAlarmTime(id, state) {
-    var _a;
     this.log.debug(`checkStateUpdateNewAlarmTime(${id}, ${JSON.stringify(state)})`);
     if (id < 0 || id > 8) {
       throw new Error(`Ung\xFCltige Alarm-ID: ${id}`);
     }
     if (state.ack === false) {
       this.log.debug(`New wake-up time for ${import_constants.ALARMNAMES[id]}: ${state.val}`);
-      this.alarmStates[id] = this.checkValidTime((_a = state.val) == null ? void 0 : _a.toString(), this.alarmStates[id]);
+      this.alarmStates[id] = this.checkValidTime(state.val?.toString(), this.alarmStates[id]);
       await this.setStateAndPublish(`schedule.${import_constants.ALARMNAMES[id]}`, this.alarmStates[id]);
     } else {
       await this.checkNewAlarmTime(`schedule.${import_constants.ALARMNAMES[id]}`);
@@ -900,14 +897,13 @@ class Alarmclock extends utils.Adapter {
    * @throws {Error} Wenn die Alarm-ID ungültig ist.
    */
   async readAlarmTime(id) {
-    var _a;
     this.log.debug(`readAlarmTime(${id})`);
     if (id < 0 || id > 8) {
       throw new Error(`Ung\xFCltige Alarm-ID: ${id}`);
     }
     const state = await this.getStateAsync(`schedule.${import_constants.ALARMNAMES[id]}`);
     if (state && state.val !== "") {
-      this.alarmStates[id] = this.checkValidTime((_a = state.val) == null ? void 0 : _a.toString(), this.alarmStates[id]);
+      this.alarmStates[id] = this.checkValidTime(state.val?.toString(), this.alarmStates[id]);
       this.sendToMqtt(`schedule.${import_constants.ALARMNAMES[id]}`, this.alarmStates[id]);
     }
   }
@@ -1286,9 +1282,8 @@ class Alarmclock extends utils.Adapter {
    * @param id Die Id der Vorlage
    */
   async templateLoad(id) {
-    var _a;
     this.log.debug(`templateLoad(${id})`);
-    const data = ((_a = await this.getStateAsync(`template.${id}_data`)) == null ? void 0 : _a.val) || "";
+    const data = (await this.getStateAsync(`template.${id}_data`))?.val || "";
     if (data && data !== "") {
       try {
         const json = JSON.parse(data);
