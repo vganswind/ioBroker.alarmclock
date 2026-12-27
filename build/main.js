@@ -509,10 +509,11 @@ class Alarmclock extends utils.Adapter {
    */
   async setDateStateAndPublish(key, date) {
     if (date) {
-      await this.setState(key, date.toISOString(), true);
+      await this.setState(key, date.getTime(), true);
       this.sendToMqtt(key, this.formatDate(date, this.config.mqttDateFormat));
     } else {
-      await this.setStateAndPublish(key, "");
+      await this.setState(key, 0, true);
+      this.sendToMqtt(key, "");
     }
   }
   /**

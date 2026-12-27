@@ -151,7 +151,7 @@ async function createStatesObjects(adapter) {
         "zh-cn": "\u9884\u8B66\u65F6\u95F4\uFF08\u5206\u949F\uFF09"
       },
       type: "number",
-      role: "value",
+      role: "level.timer",
       read: true,
       write: true,
       def: 20,
@@ -200,7 +200,7 @@ async function createStatesObjects(adapter) {
         "zh-cn": "\u8D2A\u7761\u65F6\u95F4\uFF08\u5206\u949F\uFF09"
       },
       type: "number",
-      role: "value",
+      role: "level.timer",
       read: true,
       write: true,
       def: 10,
@@ -293,7 +293,7 @@ async function createStatesObjects(adapter) {
         "zh-cn": "\u8B66\u62A5\u5DF2\u6FC0\u6D3B"
       },
       type: "boolean",
-      role: "indicator.activity",
+      role: "indicator.working",
       read: true,
       write: false,
       def: false
@@ -414,11 +414,11 @@ async function createStatesObjects(adapter) {
         uk: "\u041D\u0430\u0441\u0442\u0443\u043F\u043D\u0438\u0439 \u0431\u0443\u0434\u0438\u043B\u044C\u043D\u0438\u043A",
         "zh-cn": "\u4E0B\u4E00\u4E2A\u95F9\u949F"
       },
-      type: "string",
+      type: "number",
       role: "value.time",
       read: true,
       write: false,
-      def: ""
+      def: 0
     },
     native: {}
   });
@@ -438,11 +438,11 @@ async function createStatesObjects(adapter) {
         uk: "\u041D\u0430\u0441\u0442\u0443\u043F\u043D\u0438\u0439 \u043F\u043E\u043F\u0435\u0440\u0435\u0434\u043D\u0456\u0439 \u0441\u0438\u0433\u043D\u0430\u043B \u0442\u0440\u0438\u0432\u043E\u0433\u0438",
         "zh-cn": "\u4E0B\u4E00\u6B21\u9884\u8B66"
       },
-      type: "string",
+      type: "number",
       role: "value.time",
       read: true,
       write: false,
-      def: ""
+      def: 0
     },
     native: {}
   });
@@ -463,7 +463,7 @@ async function createStatesObjects(adapter) {
         "zh-cn": "\u95F9\u949F\u5269\u4F59\u65F6\u95F4\u6A21\u5F0F"
       },
       type: "number",
-      role: "mode.time",
+      role: "state",
       read: true,
       write: false,
       def: 0
@@ -486,11 +486,11 @@ async function createStatesObjects(adapter) {
         uk: "\u0412\u0456\u0434\u043A\u043B\u0430\u0441\u0442\u0438 \u0434\u043E",
         "zh-cn": "\u6253\u76F9\u76F4\u5230"
       },
-      type: "string",
+      type: "number",
       role: "value.time",
       read: true,
       write: false,
-      def: ""
+      def: 0
     },
     native: {}
   });
@@ -511,10 +511,18 @@ async function createStatesObjects(adapter) {
         "zh-cn": "\u72B6\u6001"
       },
       type: "string",
-      role: "indicator.status",
+      role: "state",
       read: true,
       write: false,
-      states: Object.values(import_constants.STATE),
+      states: {
+        DISABLED: "DISABLED",
+        ARMED: "ARMED",
+        PREALARM: "PREALARM",
+        TRIGGERED: "TRIGGERED",
+        SNOOZE: "SNOOZE",
+        STOPPED: "STOPPED",
+        ERROR: "ERROR"
+      },
       def: import_constants.STATE.DISABLED
     },
     native: {}
@@ -586,7 +594,7 @@ async function createStatesObjects(adapter) {
         "zh-cn": "\u5DE5\u4F5C\u65E5\u95F9\u949F\u54CD\u4E86\u5417\uFF1F"
       },
       type: "boolean",
-      role: "indicator.status",
+      role: "indicator",
       read: true,
       write: false,
       def: true
@@ -1083,11 +1091,10 @@ async function createStatesObjects(adapter) {
         uk: "\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0443\u0432\u0430\u043D\u043D\u044F \u0437\u0430\u0442\u0440\u0438\u043C\u043E\u043A \u043F\u0440\u043E\u0431\u0443\u0434\u0436\u0435\u043D\u043D\u044F",
         "zh-cn": "\u89C9\u9192\u5EF6\u8FDF\u7684\u8FDB\u5C55"
       },
-      type: "string",
-      role: "json",
+      type: "array",
+      role: "state",
       read: true,
-      write: false,
-      def: ""
+      write: false
     },
     native: {}
   });
@@ -1107,11 +1114,11 @@ async function createStatesObjects(adapter) {
         uk: "\u041E\u0441\u0442\u0430\u043D\u043D\u0456\u0439 \u0431\u0443\u0434\u0438\u043B\u044C\u043D\u0438\u043A",
         "zh-cn": "\u6700\u540E\u8B66\u62A5"
       },
-      type: "string",
+      type: "number",
       role: "value.time",
       read: true,
       write: false,
-      def: ""
+      def: 0
     },
     native: {}
   });
@@ -1131,11 +1138,11 @@ async function createStatesObjects(adapter) {
         uk: "\u041E\u0441\u0442\u0430\u043D\u043D\u0456\u0439 \u043F\u0456\u0434\u0439\u043E\u043C",
         "zh-cn": "\u6700\u540E\u8D77\u5E8A"
       },
-      type: "string",
+      type: "number",
       role: "value.time",
       read: true,
       write: false,
-      def: ""
+      def: 0
     },
     native: {}
   });
@@ -1174,7 +1181,7 @@ async function createStatesObjects(adapter) {
         uk: "\u041F\u0435\u0440\u0448\u0438\u0439 \u0448\u0430\u0431\u043B\u043E\u043D",
         "zh-cn": "\u7B2C\u4E00\u4E2A\u6A21\u677F"
       },
-      type: "json",
+      type: "array",
       role: "state",
       read: true,
       write: false,
@@ -1246,11 +1253,10 @@ async function createStatesObjects(adapter) {
         uk: "\u0414\u0440\u0443\u0433\u0438\u0439 \u0448\u0430\u0431\u043B\u043E\u043D",
         "zh-cn": "\u7B2C\u4E8C\u6A21\u677F"
       },
-      type: "json",
+      type: "array",
       role: "state",
       read: true,
-      write: false,
-      def: ""
+      write: false
     },
     native: {}
   });
@@ -1318,11 +1324,10 @@ async function createStatesObjects(adapter) {
         uk: "\u0422\u0440\u0435\u0442\u0456\u0439 \u0448\u0430\u0431\u043B\u043E\u043D",
         "zh-cn": "\u7B2C\u4E09\u6A21\u677F"
       },
-      type: "json",
+      type: "array",
       role: "state",
       read: true,
-      write: false,
-      def: ""
+      write: false
     },
     native: {}
   });
@@ -1390,11 +1395,10 @@ async function createStatesObjects(adapter) {
         uk: "\u0427\u0435\u0442\u0432\u0435\u0440\u0442\u0438\u0439 \u0448\u0430\u0431\u043B\u043E\u043D",
         "zh-cn": "\u7B2C\u56DB\u4E2A\u6A21\u677F"
       },
-      type: "json",
+      type: "array",
       role: "state",
       read: true,
-      write: false,
-      def: ""
+      write: false
     },
     native: {}
   });
@@ -1462,11 +1466,10 @@ async function createStatesObjects(adapter) {
         uk: "\u041F'\u044F\u0442\u0438\u0439 \u0448\u0430\u0431\u043B\u043E\u043D",
         "zh-cn": "\u7B2C\u4E94\u4E2A\u6A21\u677F"
       },
-      type: "json",
+      type: "array",
       role: "state",
       read: true,
-      write: false,
-      def: ""
+      write: false
     },
     native: {}
   });

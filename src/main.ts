@@ -402,7 +402,7 @@ class Alarmclock extends utils.Adapter {
         // Überprüfe der Konfiguration der Wecker-Aktionen
         if (this.config.actionEvents && this.config.actionEvents.length > 0) {
             this.config.actionEvents
-                .filter((e: any) => e.enabled === true)
+                .filter(e => e.enabled === true)
                 .forEach(e => {
                     this.addStateUsageItem(e.objectId, ["write"], ["Wecker-Status", e.type]);
                 });
@@ -411,7 +411,7 @@ class Alarmclock extends utils.Adapter {
         // Überprüfe der Konfiguration der Lichtwecker-Aktionen
         if (this.config.sunriseEvents && this.config.sunriseEvents.length > 0) {
             this.config.sunriseEvents
-                .filter((e: any) => e.enabled === true)
+                .filter(e => e.enabled === true)
                 .forEach(e => {
                     this.addStateUsageItem(e.objectId, ["write"], ["Lichtwecker"]);
                 });
@@ -611,10 +611,11 @@ class Alarmclock extends utils.Adapter {
      */
     private async setDateStateAndPublish(key: string, date: Date | undefined): Promise<void> {
         if (date) {
-            await this.setState(key, date.toISOString(), true);
+            await this.setState(key, date.getTime(), true);
             this.sendToMqtt(key, this.formatDate(date, this.config.mqttDateFormat));
         } else {
-            await this.setStateAndPublish(key, "");
+            await this.setState(key, 0, true);
+            this.sendToMqtt(key, "");
         }
     }
 
@@ -829,7 +830,7 @@ class Alarmclock extends utils.Adapter {
 
             if (this.config.sunriseEvents && this.config.sunriseEvents.length > 0) {
                 this.config.sunriseEvents
-                    .filter((e: any) => e.enabled === true)
+                    .filter(e => e.enabled === true)
                     .forEach(e => {
                         let calc = (e.max * progress) / 100;
                         if (e.invers === true) {
@@ -1516,7 +1517,7 @@ class Alarmclock extends utils.Adapter {
 
         if (this.config.actionEvents && this.config.actionEvents.length > 0) {
             this.config.actionEvents
-                .filter((e: any) => e.type === action && e.enabled === true)
+                .filter(e => e.type === action && e.enabled === true)
                 .forEach(e => {
                     this.log.debug(`action set ${e.objectId} with '${e.value}'`);
                     this.setForeignState(e.objectId, e.value);
